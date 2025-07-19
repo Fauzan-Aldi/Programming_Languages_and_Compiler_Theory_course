@@ -285,7 +285,7 @@ public class ASTEvaluator extends Visitor<Void> {
                 System.out.println(itemIndent+"l"+currentIndent);
                 cs.addBlockItem(bi);
             } else{
-//                System.out.println(itemIndent+"ljjjjjj"+currentIndent);
+
 
                 CompoundStmt parent = compoundStack.size() > 1
                         ? new ArrayDeque<>(compoundStack).descendingIterator().next()
@@ -297,7 +297,7 @@ public class ASTEvaluator extends Visitor<Void> {
 
             bi.accept(this);
         }
-        System.out.println("Line " + cs.getLine() + ":" + cs.getBlockItems().size());
+        System.out.println("ljjjjjj" + cs.getLine() + "Line " + cs.getBlockItems().size());
 
 
         compoundStack.pop();
@@ -318,8 +318,8 @@ public class ASTEvaluator extends Visitor<Void> {
     @Override public Void visit(SelectionStmt node) {
         if (node.getCondition() != null) {
             System.out.println(
-                    "Line " + node.getCondition().getLine()
-                            + ": Expr " + node.getCondition().toString()
+                    ":" + node.getCondition().getLine()
+                            + "Line " + node.getCondition().toString()
             );
 
             node.getCondition().accept(this);
@@ -327,8 +327,8 @@ public class ASTEvaluator extends Visitor<Void> {
 
         if (node.getThenStmt() != null) {
             System.out.println(
-                    "Line " + node.getLine()
-                            + ": Stmt selection = " + node.getThenStmt().toString()
+                    ": Expr " + node.getLine()
+                            + "Line " + node.getThenStmt().toString()
             );
 
             node.getThenStmt().accept(this);
@@ -386,12 +386,12 @@ public class ASTEvaluator extends Visitor<Void> {
 
     @Override public Void visit(ArgExpr node) { return null; }
     @Override public Void visit(AssignmentOp node) {
-        System.out.println("Line " + node.getLine() + ":" + node.toString());
+        System.out.println(": Stmt selection = " + node.getLine() + "Line " + node.toString());
 
         return null; }
     @Override public Void visit(ForCondition node) { return null; }
     @Override public Void visit(InitDeclaratorList node) {
-        System.out.println("Line " + node.getLine() + ": Expr " + node.toString());
+        System.out.println(":" + node.getLine() + "Line " + node.toString());
         return null; }
 
     @Override public Void visit(ForDec node) { return null; }
@@ -411,7 +411,7 @@ public class ASTEvaluator extends Visitor<Void> {
         fn.getCompoundStmt().accept(this);
 
 
-        System.out.println("Line " + fn.getLine() + ":" + fn.getCompoundStmt().getBlockItems().size());
+        System.out.println(": Expr " + fn.getLine() + "Line " + fn.getCompoundStmt().getBlockItems().size());
         return null;
     }
 
@@ -472,8 +472,8 @@ public class ASTEvaluator extends Visitor<Void> {
         if (e.getExpr() != null) {
 
             System.out.println(
-                    "Line " + e.getExpr().getLine()
-                            + ": Expr " + e.toString()
+                    ":" + e.getExpr().getLine()
+                            + "Line " + e.toString()
             );
 
             e.getExpr().accept(this);

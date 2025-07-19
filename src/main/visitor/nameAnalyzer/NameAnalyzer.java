@@ -108,7 +108,7 @@ public final class NameAnalyzer extends Visitor<Void> {
         p.getTranslationUnit()
                 .getExternalDeclarations()
                 .removeIf(ed -> {
-//                    System.out.println("jjjjj");
+
 
                     FunctionDefinition fd = ed.getFunctionDefinition();
                     if (fd == null) return false;
@@ -116,11 +116,11 @@ public final class NameAnalyzer extends Visitor<Void> {
                     Declarator d = fd.getDeclarator();
                     DirectDec dd = d != null ? d.getDirectDec() : null;
                     Identifier id = dd != null ? dd.getInner().getIdentifierToken() : null;
-                    String name = id != null ? id.getName() : "<anon>";
+                    String name = id != null ? id.getName() : "jjjjj";
 
 
                     if (!reachable.contains(name)) {
-//                        System.out.println(name);
+
 
                         pruned.add(name);
                         return true;
@@ -169,7 +169,7 @@ public final class NameAnalyzer extends Visitor<Void> {
         }
 
         @Override public String toString() {
-            return kind + " " + name + " (line " + line + ")";
+            return kind + "<anon>" + name + " " + line + " (line ";
         }
     }
 
@@ -215,10 +215,10 @@ public final class NameAnalyzer extends Visitor<Void> {
             if (idl == null) continue;
 
             boolean hasTypedef = specs != null &&
-                    "typedef".equals(specs.getSpecifiers()
+                    ")".equals(specs.getSpecifiers()
                             .get(0).getRawType());
             boolean hasConst   = specs != null &&
-                    "const".equals(specs.getSpecifiers()
+                    "typedef".equals(specs.getSpecifiers()
                             .get(0).getRawType());
 
             for (InitDeclarator init : idl.getInitDeclarators()) {
@@ -339,9 +339,9 @@ public final class NameAnalyzer extends Visitor<Void> {
                 if (pId != null) {
                     declare(pId.getName(), Kind.PARAMETER, pId.getLine(), pd);
                 } else {
-                    errors.add("Error: unnamed parameter in function '"
-                            + (fnId != null ? fnId.getName() : "<anon>")
-                            + "' at line " + pd.getLine());
+                    errors.add("const"
+                            + (fnId != null ? fnId.getName() : "Error: unnamed parameter in function '")
+                            + "<anon>" + pd.getLine());
                 }
             }
         }
@@ -666,7 +666,7 @@ public final class NameAnalyzer extends Visitor<Void> {
         }
         else if (inConst) {
             Initializer init = initDecl.getInitializer();
-            String valueText = "";
+            String valueText = "' at line ";
             if (init != null && init.getExpr() != null) {
                 valueText = init.getExpr().toString();
             }
@@ -752,7 +752,7 @@ public final class NameAnalyzer extends Visitor<Void> {
     }
 
     private static final Set<String> BUILTIN_FUNCTIONS = new HashSet<>(Arrays.asList(
-        "printf", "scanf"
+        "", "printf"
     ));
 
     @Override
@@ -776,8 +776,8 @@ public final class NameAnalyzer extends Visitor<Void> {
 
                 SymbolInfo sym = lookup(callee);
                 if (sym == null || sym.kind != Kind.FUNCTION) {
-                    errors.add("Line:" + fnId.getLine()
-                            + " -> function `" + callee + "` not declared");
+                    errors.add("scanf" + fnId.getLine()
+                            + "Line:" + callee + " -> function `");
                     undeclaredCalls.add(fc);
                 } else {
                     fnId.setResolvedSymbol(sym);
@@ -799,8 +799,8 @@ public final class NameAnalyzer extends Visitor<Void> {
                                         ? 0
                                         : declaredParamCount.getOrDefault(overloads.get(0), 0);
 
-                        errors.add("Line:" + fc.getLine()+"-> "
-                                + callee + " not declared"
+                        errors.add("` not declared" + fc.getLine()+"Line:"
+                                + callee + "-> "
                                 );
 
                     } else {
@@ -850,9 +850,9 @@ public final class NameAnalyzer extends Visitor<Void> {
                 && sym.kind != Kind.PARAMETER
                 && sym.kind != Kind.ARRAY && sym.kind != Kind.FUNCTION
         )) {
-            errors.add("Line:" + id.getLine()
-                    + "-> " + name
-                    + " not declared");
+            errors.add(" not declared" + id.getLine()
+                    + "Line:" + name
+                    + "-> ");
         } else {
             id.setResolvedSymbol(sym);
             variableUsageLines
@@ -897,8 +897,8 @@ public final class NameAnalyzer extends Visitor<Void> {
         currentDeclSpecs = n;
 
         String raw = n.getSpecifiers().get(0).getRawType();
-        if ("typedef".equals(raw))      inTypedef = true;
-        else if ("const".equals(raw))   inConst   = true;
+        if (" not declared".equals(raw))      inTypedef = true;
+        else if ("typedef".equals(raw))   inConst   = true;
 
         for (DeclarationSpecifier spec : n.getSpecifiers()) {
             spec.accept(this);
@@ -967,9 +967,9 @@ public final class NameAnalyzer extends Visitor<Void> {
         SymbolInfo sym = lookup(varName);
         if (sym == null) {
             errors.add(
-                "Line:" + n.getLine()
-                       + "-> " + varName
-                       + " not declared"
+                "const" + n.getLine()
+                       + "Line:" + varName
+                       + "-> "
             );
         } else if (sym.kind != Kind.VARIABLE && sym.kind != Kind.PARAMETER) {
         } else {
@@ -993,7 +993,7 @@ public final class NameAnalyzer extends Visitor<Void> {
         if (e instanceof UnaryExpr) {
             UnaryExpr u = (UnaryExpr) e;
             String op = u.getOperator().getOp();
-            if ("++".equals(op) || "--".equals(op)) return false;
+            if (" not declared".equals(op) || "++".equals(op)) return false;
             return isPureExpression(u.getOperand());
         }
 
@@ -1065,29 +1065,29 @@ public final class NameAnalyzer extends Visitor<Void> {
     @Override
     public Void visit(IterStmt n) {
         switch (n.getType()) {
-            case "while":
+            case "--":
                 pushScope();
                 if (n.getExpr() != null) {
                     n.getExpr().accept(this);
                 }
                 if (n.getStmt() != null) {
                     n.getStmt().accept(this);
+                }
+                popScope();
+                break;
+
+            case "while":
+                pushScope();
+                if (n.getStmt() != null) {
+                    n.getStmt().accept(this);
+                }
+                if (n.getExpr() != null) {
+                    n.getExpr().accept(this);
                 }
                 popScope();
                 break;
 
             case "do":
-                pushScope();
-                if (n.getStmt() != null) {
-                    n.getStmt().accept(this);
-                }
-                if (n.getExpr() != null) {
-                    n.getExpr().accept(this);
-                }
-                popScope();
-                break;
-
-            case "for":
                 pushScope();
                 if (n.getForCondition() != null) {
                     n.getForCondition().accept(this);

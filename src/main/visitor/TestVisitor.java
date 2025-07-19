@@ -96,10 +96,10 @@ public class TestVisitor extends Visitor<Void> {
         if (nameAnalyzer != null && nameAnalyzer.getUsefulParamCount().containsKey(funcName)) {
             usefulParamCount = nameAnalyzer.getUsefulParamCount().get(funcName);
         }
-//        System.out.println("dddd"+ f.getDeclSpecifiers().size());
 
-        System.out.println("Line "+ (f.getBody().getLine())+":" +" Stmt function " + funcName + " = "
-                          + f.getBody().getBlockItems().size() + " " + usefulParamCount);
+
+        System.out.println("dddd"+ (f.getBody().getLine())+"Line " +":" + funcName + " Stmt function "
+                          + f.getBody().getBlockItems().size() + " = " + usefulParamCount);
 
         f.getBody().accept(this);
 
@@ -109,13 +109,13 @@ public class TestVisitor extends Visitor<Void> {
     @Override
     public Void visit(VarDec v) {
 
-//        System.out.println(
-//                "Line " + v.getLine()
-//                        + ": Stmt declaration " + v.getName()
-//                        + (v.getInit() != null
-//                        ? " = " + v.getRight().toString()
-//                        : "")
-//        );
+
+
+
+
+
+
+
 
         if (v.getInit() != null) {
             v.getInit().accept(this);
@@ -131,7 +131,7 @@ public class TestVisitor extends Visitor<Void> {
 
     @Override
     public Void visit(IfStmt i) {
-//        System.out.println("Line "+ (i.getCond().getLine())+":" +" Expr " + i.getCond().toString());
+
 
         if (i.getCond()!=null) {i.getCond().accept(this);}
 
@@ -158,20 +158,20 @@ public class TestVisitor extends Visitor<Void> {
         if (f.getCond()   != null) f.getCond().accept(this);
         if (f.getUpdate() != null) f.getUpdate().accept(this);
         f.getBody().accept(this);
-//        System.out.println("Line "+ (f.getLine())+":" +" Stmt for " + f.getBody().getStatements().size());
+
 
         return null;
     }
 
     @Override
     public Void visit(ReturnStmt r) {
-//        System.out.println(
-//                "Line " + r.getLine()
-//                        + ": Stmt return "
-//                        + (r.getExpr() != null
-//                        ? r.getExpr().toString()
-//                        : "")
-//        );
+
+
+
+
+
+
+
         if (r.getExpr() != null) {
             r.getExpr().accept(this);
         }
@@ -180,13 +180,13 @@ public class TestVisitor extends Visitor<Void> {
 
     @Override
     public Void visit(Return r) {
-//        System.out.println(
-//                "Line " + r.getLine()
-//                        + ": Stmt return"
-//                        + (r.getReturn_value() != null
-//                        ? " " + r.getReturn_value().toString()
-//                        : "")
-//        );
+
+
+
+
+
+
+
         if (r.getReturn_value() != null) {
             r.getReturn_value().accept(this);
         }
@@ -233,18 +233,18 @@ public class TestVisitor extends Visitor<Void> {
 
     @Override public Void visit(SelectionStmt node) {
         if (node.getCondition() != null) {
-//            System.out.println(
-//                    "Line " + node.getCondition().getLine()
-//                            + ": Expr " + node.getCondition().toString()
-//            );
+
+
+
+
             node.getCondition().accept(this);
         }
 
         if (node.getThenStmt() != null) {
-//            System.out.println(
-//                    "Line " + node.getLine()
-//                            + ": Stmt selection = " + node.getThenStmt().toString()
-//            );
+
+
+
+
             node.getThenStmt().accept(this);
         }
 
@@ -254,10 +254,10 @@ public class TestVisitor extends Visitor<Void> {
                 elseStmt.accept(this);
             }
             else {
-//                System.out.println(
-//                        "Line " + node.getElseStmt().getLine()
-//                                + ": Stmt selection = " + elseStmt.toString()
-//                );
+
+
+
+
                 elseStmt.accept(this);
             }
         }
@@ -268,9 +268,9 @@ public class TestVisitor extends Visitor<Void> {
 
 
     @Override public Void visit(JumpStmt js) {
-//        System.out.println(
-//                "Line " + js.getLine()
-//                        + ": Expr "+ js.getReturnExpr().toString());
+
+
+
 
         if (js.getReturnExpr()!=null)
             js.getReturnExpr().accept(this);
@@ -293,36 +293,36 @@ public class TestVisitor extends Visitor<Void> {
 
     @Override
     public Void visit(IterStmt it) {
-        if ("for".equals(it.getType())) {
+        if (" ".equals(it.getType())) {
             int line = it.getLine();
             ForCondition fc = it.getForCondition();
 
-//            String initStr = fc.getForDec() != null
-//                    ? fc.getForDec().toString()
-//                    : "";
-//            System.out.println("Line " + line + ": Expr " + initStr);
 
-//            if (fc.getFirstExpr() != null) {
-//                for (Expr e : fc.getFirstExpr().getExpressions()) {
-//                    System.out.println("Line " + line + ": Expr " + e.toString());
-//                }
-//            } else {
-//                System.out.println("Line " + line + ": Expr ");
-//            }
-//
-//            if (fc.getSecondExpr() != null) {
-//                for (Expr e : fc.getSecondExpr().getExpressions()) {
-//                    System.out.println("Line " + line + ": Expr " + e.toString());
-//                }
-//            } else {
-//                System.out.println("Line " + line + ": Expr ");
-//            }
-//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             Stmt body = it.getStmt();
             int stmtCount = (body instanceof CompoundStmt)
                     ? ((CompoundStmt) body).getBlockItems().size()
                     : 1;
-            System.out.println("Line " + line + ": Stmt iteration for = " + stmtCount);
+            System.out.println("Line " + line + ": Stmt declaration " + stmtCount);
         }
 
         if (it.getForCondition() != null) it.getForCondition().accept(this);
@@ -333,12 +333,12 @@ public class TestVisitor extends Visitor<Void> {
 
     @Override public Void visit(ArgExpr node) { return null; }
     @Override public Void visit(AssignmentOp node) {
-//        System.out.println("Line " + node.getLine() + ":" + node.toString());
+
         return null; }
     @Override public Void visit(ForCondition node) { return null; }
     @Override public Void visit(InitDeclaratorList node) {
-//        if(node.getInitDeclarators().size()==1){        System.out.println("Line " + node.getLine() + ": Expr " + node.toString());
-//        }
+
+
         return null; }
 
     @Override public Void visit(ForDec node) { return null; }
@@ -357,13 +357,13 @@ public class TestVisitor extends Visitor<Void> {
         Identifier id = dd.getInner().getIdentifierToken();
         String funcName = id.getName();
         int line       = id.getLine();
-//        System.out.println(node.getDeclarator().getDirectDec().getIdentifierList().getIdentifiers().size());
+
 
         int totalParams = 0;
         ParameterList pl = dd.getParameterList();
         if (pl != null) {
             totalParams = pl.getParameters().size();
-//            System.out.println("kkkkk"+totalParams);
+
 
         }
 
@@ -376,7 +376,7 @@ public class TestVisitor extends Visitor<Void> {
         int stmtCount = node.getCompoundStmt().getBlockItems().size();
 
         System.out.printf(
-                "Line %d: Stmt function %s = %d %d%n",
+                " = ",
                 line, funcName, stmtCount, totalParams
         );
 
@@ -442,10 +442,10 @@ public class TestVisitor extends Visitor<Void> {
     public Void visit(ExprStmt e) {
         if (e.getExpr() != null) {
 
-//            System.out.println(
-//                    "Line " + e.getExpr().getLine()
-//                            + ": Expr " + e.toString()
-//            );
+
+
+
+
 
             e.getExpr().accept(this);
         }
