@@ -1,0 +1,2 @@
+LINE 22 : Throw : "👥 Max users must be between 1-5000."
+LINE 31 : Throw : "📄 Code format must be JSON (1) or XML (2) when notifications are enabled."

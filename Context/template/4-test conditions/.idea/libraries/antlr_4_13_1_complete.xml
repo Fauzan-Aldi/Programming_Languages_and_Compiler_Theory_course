@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="antlr-4.13.1-complete">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/utilities/antlr-4.13.1-complete.jar!/" />
+      <root url="jar://$PROJECT_DIR$/utilities/com.microsoft.z3.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

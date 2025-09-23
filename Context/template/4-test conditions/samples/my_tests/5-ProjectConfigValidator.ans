@@ -1,0 +1,6 @@
+LINE 13 : Throw : "⏳ Refresh interval must be between 1-60 minutes."
+LINE 17 : Throw : "📊 Max projects must be between 1-100."
+LINE 21 : Throw : "👥 Max users must be between 1-5000."
+LINE 25 : Throw : "⏳ API timeout must be between 1000-10000ms."
+LINE 30 : Throw : "📄 Data format must be JSON or XML when notifications are enabled."
+LINE 34 : Throw : "📅 Retention period must be between 7-365 days."

@@ -1,0 +1,5 @@
+LINE 18 : Throw : "✅ Condition 1 Passed: Age >= 30 & Credit Score >= 700"
+LINE 33 : Throw : "❌ Condition 2 Failed: Debt-to-Income Ratio Too High"
+LINE 42 : Throw : "❌ Condition 3 Failed: Risky Loan Amount or Credit History"
+LINE 56 : Throw : "❌ Condition 4 Failed: Unstable Transaction Pattern"
+LINE 78 : Throw : "❌ Loan Application Rejected due to Unmet Eligibility Conditions."

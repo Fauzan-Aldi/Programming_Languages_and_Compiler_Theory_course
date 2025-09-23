@@ -1,0 +1,100 @@
+main() {
+    int totalTasks = 10;
+    int completedTasks = 7;
+    int pendingTasks = totalTasks - completedTasks;
+    boolean hasCriticalFailure = false;
+    boolean requiresAdminApproval = true;
+    boolean hasSufficientExecutionTime = true;
+    boolean hasCyclicDependency = false;
+    boolean securityClearanceGranted = true;
+    boolean requiresParallelExecution = true;
+    boolean requiresDatabaseAccess = true;
+    boolean isResourceUsageOptimal = true;
+    boolean hasPriorityOverride = false;
+    boolean isMachineLearningTask = true;
+    boolean isGPUAvailable = true;
+    boolean requiresModelTraining = false;
+    boolean requiresModelDeployment = true;
+
+    int task1 = 30;
+    int task2 = 45;
+    int task3 = 50;
+    int task4 = 20;
+    int task5 = 60;
+    int task6 = 40;
+    int task7 = 35;
+    int task8 = 90;
+    int task9 = 50;
+    int task10 = 80;
+
+    int totalExecution = task1 + task2 + task3 + task4 + task5 + task6 + task7 + task8 + task9 + task10;
+
+    int maxAllowedExecutionTime = 300;
+    int availableMemory = 32000;
+    int requiredMemory = 8000;
+    int availableCPU = 16;
+    int requiredCPU = 8;
+    boolean isDatabaseAvailable = true;
+
+    print("🔍 Validating Workflow Execution Rules...");
+
+    if (pendingTasks == 0) {
+        print("✅ Workflow successfully executed.");
+    } else {
+        if (hasCriticalFailure) {
+            throw "🚨 Workflow execution failed due to a critical failure!";
+        } else if (requiresAdminApproval) {
+            if (!securityClearanceGranted) {
+                throw "🚫 Workflow requires admin approval but security clearance was denied.";
+            } else if (!hasSufficientExecutionTime) {
+                throw "⏳ Workflow execution failed due to insufficient execution time.";
+            } else if (hasPriorityOverride) {
+                print("⚠️ Admin override granted! Proceeding despite minor issues.");
+            } else {
+                print("✅ Admin approval and security clearance granted.");
+            }
+        } else {
+            if (hasCyclicDependency) {
+                throw "⚠️ Workflow execution detected cyclic dependencies!";
+            } else {
+                if (totalExecution > maxAllowedExecutionTime) {
+                    throw "⏰ Workflow execution time exceeded the allowed limit!";
+                } else if (requiresParallelExecution) {
+                    if (availableCPU < requiredCPU) {
+                        throw "💻 Not enough CPU cores available for parallel execution!";
+                    } else if (!isResourceUsageOptimal) {
+                        throw "🔴 Resource utilization is suboptimal!";
+                    }
+                } else if (requiresDatabaseAccess) {
+                    if (!isDatabaseAvailable) {
+                        throw "🛑 Required database access is not available!";
+                    } else {
+                        print("✅ Database access validated.");
+                    }
+                }
+            }
+        }
+
+        if (isMachineLearningTask) {
+            if (!isGPUAvailable) {
+                throw "🚫 Machine learning task cannot proceed: No GPU available!";
+            } else if (requiresModelTraining) {
+                if (availableMemory < requiredMemory) {
+                    throw "⚠️ Insufficient memory available for model training!";
+                } else {
+                    print("✅ Model training approved.");
+                }
+            } else if (requiresModelDeployment) {
+                if (!hasSufficientExecutionTime) {
+                    throw "⏳ Not enough execution time for model deployment.";
+                } else {
+                    print("✅ Model deployment approved.");
+                }
+            }
+        }
+
+        print("⚠️ Workflow has pending tasks, but no violations detected.");
+    }
+
+    print("✅ Constraints validated successfully!");
+}

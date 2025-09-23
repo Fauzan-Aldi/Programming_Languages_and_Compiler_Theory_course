@@ -1,0 +1,4 @@
+LINE 35 : Throw : "📊 Total votes exceed eligible voter count or exceed system limits!"
+LINE 55 : Throw : "🕒 Delayed vote reports indicate possible manipulation or tampering detected."
+LINE 67 : Throw : "🚨 User flagged as untrusted due to excessive API usage."
+LINE 71 : Throw : "🔑 API Key abuse detected! Access revoked."

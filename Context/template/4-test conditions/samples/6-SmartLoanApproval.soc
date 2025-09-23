@@ -1,0 +1,80 @@
+main() {
+    int age = 32;
+    int creditScore = 720;
+    double income = 45000;
+    double existingDebt = 18000;
+    boolean employed = false;
+    int loanAmountRequested = 35000;
+    double transactionHistory = 3000;
+    int expenses = 2700;
+    boolean isFirstLoan = true;
+    int latePayments = 2;
+    int dependents = 3;
+
+    boolean isEligible = true;
+
+
+    if (age >= 30 && creditScore >= 700) {
+        throw "✅ Condition 1 Passed: Age >= 30 & Credit Score >= 700";
+    } else if (age >= 25 && creditScore >= 750 && employed) {
+        throw "✅ Condition 1 Passed: Young borrower with high credit score & employment";
+    } else if (age < 25 && isFirstLoan && creditScore > 650) {
+        throw "✅ Condition 1 Passed: First-time young borrower with decent credit";
+    } else {
+        throw "❌ Condition 1 Failed: Age & Credit Score Not Sufficient";
+        isEligible = false;
+    }
+
+    if (income - existingDebt >= 50000) {
+        throw "✅ Condition 2 Passed: Income after Debt is Sufficient";
+    } else if (income > 75000 && existingDebt < 10000) {
+        throw "✅ Condition 2 Passed: High Income Offset Debt";
+    } else {
+        throw "❌ Condition 2 Failed: Debt-to-Income Ratio Too High";
+        isEligible = false;
+    }
+
+    if (loanAmountRequested * 2 <= income) {
+        throw "✅ Condition 3 Passed: Conservative Loan Amount";
+    } else if (loanAmountRequested <= 40000 && creditScore > 700 && latePayments == 0) {
+        throw "✅ Condition 3 Passed: Trusted Borrower with No Late Payments";
+    } else {
+        throw "❌ Condition 3 Failed: Risky Loan Amount or Credit History";
+        isEligible = false;
+    }
+
+    if (transactionHistory >= 5000 && transactionHistory <= 20000) {
+        if (expenses < 2500) {
+            throw "✅ Condition 4 Passed: Stable Financial Behavior";
+        } else if (expenses > 4000) {
+            throw "❌ Condition 4 Failed: Very High Expenses";
+            isEligible = false;
+        } else {
+            throw "⚠️ Condition 4 Warning: Expenses Slightly High";
+        }
+    } else {
+        throw "❌ Condition 4 Failed: Unstable Transaction Pattern";
+        isEligible = false;
+    }
+
+    if (dependents > 4 && income < 50000) {
+        throw "❌ Too many dependents for declared income";
+        isEligible = false;
+    }
+
+    if (latePayments > 1 && creditScore < 700) {
+        throw "❌ Multiple late payments with poor credit";
+        isEligible = false;
+    }
+
+    if (!employed && !isFirstLoan) {
+        throw "❌ Unemployed and not a first-time applicant";
+        isEligible = false;
+    }
+
+    if (isEligible) {
+        throw "✅ Loan Application Approved!";
+    } else {
+        throw "❌ Loan Application Rejected due to Unmet Eligibility Conditions.";
+    }
+}

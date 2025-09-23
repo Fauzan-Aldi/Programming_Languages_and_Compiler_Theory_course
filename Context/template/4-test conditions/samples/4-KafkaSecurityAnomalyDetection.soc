@@ -1,0 +1,110 @@
+main() {
+    string group = "consumer-group-A";
+    string instance_id = "consumer-17";
+    string userRole = "admin";
+
+    boolean clusterOnline = true;
+    boolean hasNetworkAccess = true;
+    boolean tokenValid = true;
+    boolean isBlacklistedGroup = false;
+
+    boolean isGroupActive = true;
+    boolean quotaExceeded = false;
+    boolean hasGroupCreationRights = true;
+
+    int activeConsumers = 9;
+    int maxConsumers = 10;
+
+    double clusterCPU = 0.75;
+    double clusterMemory = 0.82;
+    double maxClusterCPU = 0.85;
+    double maxClusterMemory = 0.80;
+
+    boolean formatSupported = true;
+    boolean offsetResetOptionValid = true;
+    boolean responseTypeCorrect = true;
+
+    boolean hasEnoughDisk = true;
+    boolean isUnderMonitoring = true;
+    boolean userFlaggedAsRisky = false;
+    boolean maintenanceMode = false;
+
+    boolean allowRetry = true;
+    int retryCount = 0;
+    int maxRetries = 3;
+    print("🚀 Starting consumer instance creation validation...");
+    if (!clusterOnline || !hasNetworkAccess) {
+
+        if (!clusterOnline) {
+            throw "❌ Kafka cluster is offline.";
+        } else {
+            throw "🌐 Network access to cluster is denied.";
+        }
+    } else if (!tokenValid) {
+        throw "🔐 Invalid auth token.";
+    } else {
+
+        if (isBlacklistedGroup) {
+            throw "⛔ Group '" + group + "' is blacklisted.";
+        } else {
+
+            if (!isGroupActive) {
+                throw "🛑 Group '" + group + "' is inactive.";
+            } else {
+                if (userRole != "admin" && !hasGroupCreationRights) {
+                    throw "🚫 User lacks permission to create consumers in this group.";
+                } else if (quotaExceeded) {
+                    throw "📈 Group quota exceeded.";
+                } else {
+                    if (activeConsumers >= maxConsumers) {
+                        throw "📉 Max consumers in group reached.";
+                    } else if (clusterCPU > maxClusterCPU || clusterMemory > maxClusterMemory) {
+                        if (clusterCPU > maxClusterCPU) {
+                            throw "🔥 Cluster CPU usage too high (" + clusterCPU + ").";
+                        } else {
+                            throw "💾 Cluster memory usage exceeded (" + clusterMemory + ").";
+                        }
+
+                    } else {
+                        if (!formatSupported || !offsetResetOptionValid || !responseTypeCorrect) {
+                            if (!formatSupported) {
+                                throw "📄 Unsupported consumer format.";
+                            } else if (!offsetResetOptionValid) {
+                                throw "⏪ Invalid auto.offset.reset option.";
+                            } else {
+                                throw "🔁 Invalid response type.";
+                            }
+                        } else {
+
+                            if (!hasEnoughDisk) {
+                                throw "🗄️ Not enough disk space for consumer data.";
+                            } else if (isUnderMonitoring && userFlaggedAsRisky) {
+                                throw "⚠️ Risky user under monitoring — creation blocked.";
+                            } else if (maintenanceMode) {
+                                throw "🔧 System in maintenance mode.";
+                            } else {
+                                print("✅ All validations passed. Creating instance...");
+                                while (allowRetry && retryCount < maxRetries) {
+                                    boolean randomError = true;
+                                    if (randomError) {
+                                        throw "🔄 Attempt " + retryCount + " failed due to transient issue.";
+
+                                    }
+                                    retryCount = retryCount + 1;
+                                }
+                                if (retryCount >= maxRetries) {
+                                    throw "⏱️ Retry limit reached.";
+                                }
+                                boolean postCheckSecurityBreach = false;
+                                if (postCheckSecurityBreach) {
+                                    throw "🛡️ Post-validation security breach detected.";
+                                }
+                                print("🎉 Kafka consumer '" + instance_id + "' created in group '" + group + "'.");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,89 @@
+main() {
+    string userRole = "enterprise";
+    boolean isFeatureEnabled = true;
+    boolean hasValidLicense = true;
+    boolean isSubscriptionActive = true;
+    int userQuotaLimit = 1000;
+    int currentUsage = 750;
+    int allowedMaxRequestsPerHour = 200;
+    int requestsInLastHour = 180;
+    int avgResponseTime = 12;
+    int maxAllowedResponseTime = 20;
+    boolean isUnderFraudInvestigation = false;
+    int activeSessions = 6;
+    int maxAllowedSessions = 5;
+    boolean hasMultiDeviceAccess = true;
+    int activeDevices = 3;
+    int maxAllowedDevices = 5;
+    boolean requiresMFA = true;
+    boolean hasMFAEnabled = false;
+    boolean isAPIKeyValid = true;
+    boolean isAccountSuspended = true;
+    int accountAgeMonths = 12;
+    int requiredAccountAge = 6;
+
+    print("🔍 Checking Feature Access Rules...");
+
+    if (!isFeatureEnabled) {
+        throw "🚫 Feature is disabled.";
+    } else if (!hasValidLicense) {
+        throw "⚠️ Invalid license! Access denied.";
+    } else if (!isSubscriptionActive) {
+        throw "🔴 Subscription is inactive!";
+    } else {
+        if (isUnderFraudInvestigation) {
+            throw "🚨 Account under fraud investigation!";
+        } else if (currentUsage >= userQuotaLimit) {
+            throw "⚠️ API quota exceeded! Upgrade required.";
+        } else if (requestsInLastHour > allowedMaxRequestsPerHour) {
+            throw "⏳ Too many requests per hour!";
+        } else if (avgResponseTime > maxAllowedResponseTime) {
+            throw "🐌 API response time is too high!";
+        } else {
+            if (hasMultiDeviceAccess) {
+                if (activeDevices > maxAllowedDevices) {
+                    throw "📵 Too many active devices logged in!";
+                } else {
+                    print("✅ Multi-device access verified.");
+                }
+            }
+            if (requiresMFA && !hasMFAEnabled) {
+                throw "🔑 Multi-Factor Authentication (MFA) is required but not enabled!";
+            }
+            if (!isAPIKeyValid) {
+                throw "🔑 API Key is invalid or expired!";
+            }
+            if (isAccountSuspended) {
+                throw "🚫 Account is suspended!";
+            }
+            if (activeSessions > maxAllowedSessions) {
+                throw "🛑 Too many active sessions!";
+            }
+            if (accountAgeMonths < requiredAccountAge) {
+                throw "📆 Account is too new to access this feature!";
+            }
+        }
+        print("✅ User access granted.");
+    }
+
+    int usage1 = 92;
+    int usage2 = 50;
+    int usage3 = 60;
+    int usage4 = 75;
+    int usage5 = 70;
+
+
+    if (usage1 - 3 > 90 || usage2 + 21 > 90 || usage3 * 2 > 90 || usage4 /5 > 90 || usage5 > 90) {
+        throw "📊 Suspicious activity detected! Unusual API usage spike.";
+    }
+
+    int fraudChecks = 0;
+    while (fraudChecks < 3) {
+        if (isUnderFraudInvestigation) {
+            throw "⚠️ Fraud detection triggered on attempt " + fraudChecks;
+        }
+        fraudChecks = fraudChecks + 1;
+    }
+
+    print("✅ All Feature Access Checks Passed!");
+}

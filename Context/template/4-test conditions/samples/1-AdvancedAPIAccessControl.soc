@@ -1,0 +1,98 @@
+main() {
+    string userPlan = "enterprise";
+    boolean isAPIActive = true;
+    boolean hasValidToken = true;
+    boolean isServiceAvailable = true;
+    boolean isUserWhitelisted = true;
+    int maxRequestsPerMinute = 1000;
+    int userRequestsInLastMinute = 950;
+    boolean has2FAEnabled = true;
+    boolean isTokenExpired = false;
+    boolean isSuspended = false;
+    int requestSizeKB = 150;
+    int maxAllowedSizeKB = 100;
+    boolean hasDDoSProtection = true;
+    int activeAPIKeys = 8;
+    int maxAPIKeys = 5;
+    boolean requiresEncryption = true;
+    boolean isDataEncrypted = true;
+    int accountAgeMonths = 15;
+    int requiredAccountAge = 26;
+
+    print("🔍 Checking API Access Rules...");
+
+    if (!isAPIActive) {
+        throw "🚫 API is currently disabled.";
+    } else if (!hasValidToken) {
+        throw "⚠️ Invalid API token.";
+    } else if (isTokenExpired) {
+        throw "🔑 API token has expired.";
+    } else if (!isServiceAvailable) {
+        throw "🔴 API Service is unavailable.";
+    } else {
+        if (isSuspended) {
+            throw "🚨 Account is suspended!";
+        } else if (!isUserWhitelisted) {
+            throw "⚠️ User is not whitelisted for this API.";
+        } else {
+            if (userRequestsInLastMinute > maxRequestsPerMinute) {
+                throw "⏳ Too many requests in the last minute!";
+            }
+            if (requestSizeKB > maxAllowedSizeKB) {
+                throw "📦 Request payload exceeds maximum allowed size!";
+            }
+            if (requiresEncryption && !isDataEncrypted) {
+                throw "🔒 Encryption is required but data is not encrypted!";
+            }
+            if (activeAPIKeys > maxAPIKeys) {
+                throw "🔑 Too many active API keys in use!";
+            }
+            if (accountAgeMonths < requiredAccountAge) {
+                throw "📆 Account is too new to access this API.";
+            }
+        }
+        print("✅ API access granted.");
+    }
+
+    int securityChecks = 0;
+    boolean detectedSuspiciousActivity = false;
+    int failedChecks = 0;
+    int maxAllowedFailures = 2;
+    int threshold = 900;
+    while (securityChecks < 5) {
+        int stepNum = securityChecks + 1;
+        print("🔍 Performing security check " + stepNum);
+
+        if (!hasDDoSProtection) {
+            throw "⚠️ DDoS protection missing! System vulnerable.";
+        }
+
+        if (securityChecks == 1 && userRequestsInLastMinute > threshold) {
+            throw("⚠️ High request volume detected, monitoring...");
+            detectedSuspiciousActivity = true;
+        }
+
+        if (securityChecks == 2 && detectedSuspiciousActivity && !isUserWhitelisted) {
+            throw "🚨 User flagged as untrusted due to excessive API usage.";
+        }
+
+        if (securityChecks == 3 && activeAPIKeys > maxAPIKeys - 1) {
+            print("🔍 Checking API Key usage...");
+            int temp = failedChecks + 1;
+            failedChecks = temp;
+            if (failedChecks >= maxAllowedFailures) {
+                throw "🔑 API Key abuse detected! Access revoked.";
+            }
+        }
+
+        int avgResponseTime = 28;
+        int maxAllowedResponseTime = 20;
+        if (securityChecks == 4 && avgResponseTime > maxAllowedResponseTime) {
+            throw "🐌 API response time is exceeding safe limits.";
+        }
+
+        securityChecks = securityChecks + 1;
+    }
+
+    print("✅ All API Security Checks Passed!");
+}

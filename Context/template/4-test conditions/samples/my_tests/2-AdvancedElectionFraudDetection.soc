@@ -1,0 +1,75 @@
+main() {
+    boolean isVotingDay = true;
+    boolean isSystemActive = true;
+    boolean isVoterIdentityValid = true;
+    boolean isVoterEligible = true;
+    int totalVotes = 15000;
+    int eligibleVoters = 14000;
+    boolean suspiciousLogins = false;
+    boolean monitoringPresent = true;
+    boolean biometricEnabled = true;
+    int invalidBallots = 3;
+    int thresholdInvalidBallots = 5;
+    boolean tamperedResults = false;
+    boolean voterSuppression = false;
+    int anomalyScore = 97;
+    double anomalyThreshold = 95.0;
+    double delayMinutes = 4.0;
+    double allowedDelay = 3.0;
+    boolean monitoringMissing = false;
+    boolean hasDDoSProtection = true;
+    boolean isUserWhitelisted = true;
+    boolean isUserFlagged = false;
+    int activeKeys = 5;
+    int maxKeys = 5;
+
+    print("🗳️ Checking Election Integrity Rules...");
+
+    if (!isSystemActive || !isVotingDay) {
+        throw "🚫 Voting system is inactive or voting attempted outside election day.";
+    } else if (!isVoterIdentityValid) {
+        throw "⚠️ Invalid voter identity detected!";
+    } else if (!isVoterEligible) {
+        throw "🔞 Voter is underage or residency verification failed.";
+    } else if (totalVotes > eligibleVoters + 500) {
+        throw "📊 Total votes exceed eligible voter count or exceed system limits!";
+    } else if (suspiciousLogins) {
+        throw "🌍 Suspicious login patterns detected or foreign interference detected!";
+    } else if (!monitoringPresent) {
+        throw "👁️ Election monitoring missing or observers absent.";
+    } else if (!biometricEnabled) {
+        throw "🔑 Biometric authentication failed or disabled.";
+    } else if (invalidBallots > thresholdInvalidBallots) {
+        throw "⚠️ Too many invalid or rejected ballots detected!";
+    } else if (tamperedResults) {
+        throw "🚨 Election results have been tampered with!";
+    } else if (voterSuppression) {
+        throw "⚠️ Voter suppression or multiple voting attempts detected!";
+    }
+
+    if (anomalyScore > anomalyThreshold) {
+        throw "📊 Critical Anomaly Detected: Unusual voting pattern.";
+    }
+
+    if (delayMinutes > allowedDelay) {
+        throw "🕒 Delayed vote reports indicate possible manipulation or tampering detected.";
+    }
+
+    if (monitoringMissing) {
+        throw "🚨 Election flagged as compromised due to lack of monitoring.";
+    }
+
+    if (!hasDDoSProtection) {
+        throw "⚠️ DDoS protection missing! System vulnerable.";
+    }
+
+    if (!isUserWhitelisted && isUserFlagged) {
+        throw "🚨 User flagged as untrusted due to excessive API usage.";
+    }
+
+    if (activeKeys >= maxKeys) {
+        throw "🔑 API Key abuse detected! Access revoked.";
+    }
+
+    print("✅ All Election Integrity Checks Passed!");
+}

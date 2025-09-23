@@ -1,0 +1,39 @@
+main() {
+    int refreshInterval = 40;
+    int maxProjects = 10;
+    int maxUsers = 600;
+    int apiTimeout = 1500;
+    boolean enableNotifications = true;
+    string dataFormat = "XML";
+    int retentionPeriod = 500;
+
+    print("🔍 Validating project configuration...");
+
+    if (refreshInterval < 1 || refreshInterval > 60) {
+        throw "⏳ Refresh interval must be between 1-60 minutes.";
+    }
+
+    if (maxProjects < 1 || maxProjects > 100) {
+        throw "📊 Max projects must be between 1-100.";
+    }
+
+    if (maxUsers < 1 || maxUsers > 5000) {
+        throw "👥 Max users must be between 1-5000.";
+    }
+
+    if (apiTimeout < 1000 || apiTimeout > 10000) {
+        throw "⏳ API timeout must be between 1000-10000ms.";
+    }
+
+    if (enableNotifications) {
+        if (!(dataFormat == "JSON" || dataFormat == "XML")) {
+            throw "📄 Data format must be JSON or XML when notifications are enabled.";
+        }
+    } else {
+        if (retentionPeriod < 7 || retentionPeriod > 365) {
+            throw "📅 Retention period must be between 7-365 days.";
+        }
+    }
+
+    print("✅ Configuration is valid.");
+}

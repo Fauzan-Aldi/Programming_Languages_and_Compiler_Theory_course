@@ -1,0 +1,5 @@
+LINE 42 : Throw : "📦 Request payload exceeds maximum allowed size!"
+LINE 48 : Throw : "🔑 Too many active API keys in use!"
+LINE 51 : Throw : "📆 Account is too new to access this API."
+LINE 71 : Throw : "⚠️ High request volume detected, monitoring..."
+LINE 91 : Throw : "🐌 API response time is exceeding safe limits."

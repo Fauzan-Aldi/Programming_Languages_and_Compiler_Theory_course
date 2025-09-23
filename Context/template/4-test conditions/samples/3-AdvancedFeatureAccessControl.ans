@@ -1,0 +1,4 @@
+LINE 51 : Throw : "🔑 Multi-Factor Authentication (MFA) is required but not enabled!"
+LINE 57 : Throw : "🚫 Account is suspended!"
+LINE 60 : Throw : "🛑 Too many active sessions!"
+LINE 77 : Throw : "📊 Suspicious activity detected! Unusual API usage spike."

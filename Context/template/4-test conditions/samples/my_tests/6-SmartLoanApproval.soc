@@ -1,0 +1,58 @@
+main() {
+    int age = 35;
+    int creditScore = 720;
+    double income = 85000;
+    double existingDebt = 12000;
+    boolean employed = true;
+    int loanAmountRequested = 20000;
+    double transactionHistory = 10000;
+    int expenses = 1800;
+
+    boolean isEligible = true;
+    print("🔍 Checking Loan Eligibility...");
+
+    if (age >= 30 && creditScore >= 700) {
+        print("✔ Condition 1 Passed: Age >= 30 & Credit Score >= 700");
+    } else if (age >= 25 && creditScore >= 750 && employed) {
+        print("✔ Condition 1 Passed: Young borrower with high credit score & employment");
+    } else {
+        print("❌ Condition 1 Failed: Age & Credit Score Not Sufficient");
+        isEligible = false;
+    }
+
+    if (income - existingDebt >= 50000) {
+        print("✔ Condition 2 Passed: Income after Debt is Sufficient");
+    } else if (income > 75000 && existingDebt < 10000) {
+        print("✔ Condition 2 Passed: High Income Offset Debt");
+    } else {
+        print("❌ Condition 2 Failed: Debt-to-Income Ratio Too High");
+        isEligible = false;
+    }
+
+    if (loanAmountRequested <= income * 0.4 && loanAmountRequested >= 5000) {
+        print("✔ Condition 3 Passed: Loan Amount is within Safe Limit");
+    } else if (loanAmountRequested <= 30000 && creditScore > 750 && existingDebt < 5000) {
+        print("✔ Condition 3 Passed: High Credit & Low Debt Loan Approval");
+    } else {
+        print("❌ Condition 3 Failed: Loan Amount Not Acceptable");
+        isEligible = false;
+    }
+
+    if (transactionHistory >= 5000 && transactionHistory <= 20000) {
+        if (expenses < 2500) {
+            print("✔ Condition 4 Passed: Stable Financial Behavior");
+        } else {
+            print("❌ Condition 4 Failed: High Expenses");
+            isEligible = false;
+        }
+    } else {
+        print("❌ Condition 4 Failed: Unstable Transaction Pattern");
+        isEligible = false;
+    }
+
+    if (isEligible) {
+        print("✅ Loan Application Approved!");
+    } else {
+        throw "❌ Loan Application Rejected due to Unmet Conditions.";
+    }
+}
