@@ -136,3 +136,72 @@ Hints:
 ---
 
 If you need help converting a constraint into SMT or running Z3 on your system, open an issue in the course repository or ask the TA via the course channels.
+
+## Solutions (implemented)
+
+This repository now includes small reference solvers and the computed answers for the three contest problems described above. Where the problem statement left details unspecified, I document the assumptions used.
+
+1. Bounded Model Checking — Answer
+
+- Script: `Context/template/3-program correctness/solve_bmc.py`
+- Reasoning: After n iterations, if k is the number of times the branch `(x+=1,y+=2)` is taken then
+  x = 2n - k and y = n + k. Solving x == y gives n = 2k so n must be even.
+- Final answer (n in 1..10): `2,4,6,8,10` -> concatenated output: `246810`
+
+You can run the script to print the same concatenated answer:
+
+```bash
+python3 Context/template/3-program\ correctness/solve_bmc.py
+```
+
+2. Eight Trucks (Packing / Optimization) — Answer (with assumptions)
+
+- Script: `Context/template/2-filling trucks/solve_trucks.py`
+- Assumptions used (explicit):
+
+  - 8 trucks, capacity 8000 kg each (total 64,000 kg)
+  - Max 8 packages per truck (total 64 packages)
+  - Required minimum packages (these must be transported):
+    - Lettuce: 4 packages (800 kg each)
+    - Tomato: 1 package (1100 kg each)
+    - Cucumber: 8 packages (1000 kg each)
+    - Carrot: 10 packages (2500 kg each)
+    - Cabbage: 20 packages (200 kg each)
+  - Only 3 trucks have coolers (sufficient for the 8 cucumber packages)
+  - Lettuce packages cannot be placed together (so need 4 distinct trucks for lettuce)
+  - Unlimited extra tomatoes are available and we want to maximize tomato packages subject to capacity and package limits
+
+- Calculation (brief):
+
+  - Weight used by required items = 4*800 + 1*1100 + 8*1000 + 10*2500 + 20\*200 = 41,300 kg
+  - Packages used by required items = 43 packages
+  - Remaining capacity = 64,000 - 41,300 = 22,700 kg
+  - Remaining package slots = 64 - 43 = 21 slots
+  - Each extra tomato weighs 1,100 kg -> limited by min(21, floor(22700/1100) = 20) => 20 extra tomatoes
+  - Total tomatoes = required 1 + 20 extra = 21
+
+- Final answer under these assumptions: `21` tomato packages (script prints this number).
+
+Run the solver script to verify the calculation:
+
+```bash
+python3 Context/template/2-filling\ trucks/solve_trucks.py
+```
+
+3. Sudoku (SMT) — no puzzle provided
+
+The `Context/template/1-sudoku/sudoku.py` file included a solver skeleton but no concrete puzzle clues were provided (the `sudoku_puzzle` array is all zeros). Because there is no puzzle in the repository, it is not possible to compute a unique solution.
+
+What I added:
+
+- A short note to this README and a pointer to the sudoku solver template. To compute the Sudoku answer, populate `Context/template/1-sudoku/sudoku.py`'s `sudoku_puzzle` variable with the 9×9 puzzle (use 0 for blanks) and run the script (requires Z3 Python bindings).
+
+Example (after filling the puzzle):
+
+```bash
+# install z3 python package if needed
+pip3 install z3-solver
+python3 Context/template/1-sudoku/sudoku.py
+```
+
+If you want, I can also: populate the Sudoku puzzle (if you provide it), or convert the Sudoku solver to a pure Python backtracking solver so it can run without Z3.
