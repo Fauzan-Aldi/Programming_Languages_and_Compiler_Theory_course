@@ -58,17 +58,112 @@ Tests
 - Unit tests for AST node creation and visitor traversal (JUnit suggested)
 - Integration: parse sample `.cpy` files and produce expected outputs
 
-Example run (command-line)
+### Sample testcases (Phase 1)
+
+Below are a few representative Phase 1 test files (located in `tests/tests_phase1/`) with the input snippet and the _expected output examples_ for the Phase 1 reporting task (statement counts per scope and simple expression depths). These are included to make the README more actionable for developers and graders.
+
+Notes about assumptions used in these examples:
+
+- Line numbers start at `1` (first line of file = Line 1).
+- A `Function`'s statement count is the number of immediate statements in its body (e.g., a single `if` counts as 1).
+- For expression depth: leaves (literals/identifiers) have depth `0`; a binary expression has depth `1 + max(depths of operands)`.
+- These expected outputs are illustrative and assume the autograder uses similar counting rules—adjust if your implementation uses different conventions.
+
+1. `tests/tests_phase1/01-func.cpy` — simple functions
+
+Input (file):
+
+```cpy
+void foo():
+    int a
+end
+
+void main():
+    int a
+end
+```
+
+Expected (example):
+
+```
+Line 1 -> Function with 1 statements   # foo (one declaration inside)
+Line 5 -> Function with 1 statements   # main (one declaration inside)
+```
+
+2. `tests/tests_phase1/02-for.cpy` — for loop body counting
+
+Input:
+
+```cpy
+void main():
+    for (;;):
+        int a
+        int b
+end
+```
+
+Expected (example):
+
+```
+Line 1 -> Function with 1 statements   # main has one statement (the for loop)
+Line 2 -> For with 2 statements        # for-body contains two declarations
+```
+
+3. `tests/tests_phase1/03-if.cpy` — nested if/else counts
+
+Input:
+
+```cpy
+void main():
+    if (1):
+        int a
+    else if (0):
+        int a
+        int b
+    else:
+        int a
+        int b
+        int c
+end
+```
+
+Expected (example):
+
+```
+Line 1 -> Function with 1 statements   # main has one statement (the if)
+Line 2 -> If with 1 statements         # 'if' branch contains 1 declaration
+Line 4 -> Else if with 2 statements    # 'else if' branch contains 2 declarations
+Line 7 -> Else with 3 statements       # 'else' branch contains 3 declarations
+```
+
+4. `tests/tests_phase1/06-binery_exp.cpy` — simple binary expression depth
+
+Input:
+
+```cpy
+int main():
+    int a = 5
+    int b = 5 + a
+    return 0
+end
+```
+
+Expected (example):
+
+```
+Line 1 -> Function with 3 statements        # a declaration, b declaration, return
+Line 3 -> Expression with root + (depth=1)  # '5 + a' is a binary expression of depth 1
+```
+
+How to run the examples (suggested)
+
+- Ensure your compiler/parser can read `.cpy` files and that your test runner prints the Phase 1 reports.
+
+Example (command-line, adapt to your project):
 
 ```bash
-# generate parser (if needed)
-java -cp utilities/antlr-4.13.1-complete.jar org.antlr.v4.Tool -visitor -listener SimpleLang.g4
-
-# compile sources (example)
 javac -cp utilities/antlr-4.13.1-complete.jar -d build/classes src/**/*.java
-
-# run a small test
-java -cp "utilities/antlr-4.13.1-complete.jar:build/classes" com.compiler.SimpleLang tests/sample1.cpy
+java -cp "utilities/antlr-4.13.1-complete.jar:build/classes" com.compiler.SimpleLang tests/tests_phase1/03-if.cpy
 ```
 
 Support
