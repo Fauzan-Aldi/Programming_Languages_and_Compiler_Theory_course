@@ -1,0 +1,9 @@
+Line 1: Stmt function process = 1 1
+Line 5: Expr printf
+Line 7: Stmt function f2 = 1 0
+Line 8: Expr printf
+Line 10: Stmt function f1 = 1 0
+Line 11: Expr f2
+Line 13: Stmt function main = 1 0
+Line 14: Expr process
+Line 15: Expr f1
