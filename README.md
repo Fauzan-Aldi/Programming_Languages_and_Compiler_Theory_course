@@ -2632,6 +2632,14 @@ This is an educational repository for course assignments. Contributions should b
 - Bug reports and suggestions through course channels
 - Improvements to documentation and examples
 
+If you'd like to contribute documentation, tests, or small fixes, please follow this checklist:
+
+- Fork the repository and create a feature branch named `docs/<short-description>` or `fix/<short-description>`.
+- Add tests or examples where applicable (put tests under `tests/`).
+- Update or add `README.md` files in the relevant subfolder describing changes and how to run examples.
+- Open a pull request with a concise description of the change and mention which assignment/phase it affects.
+- Keep changes small and focused; large feature work should be coordinated with course staff.
+
 ## License
 
 ### Academic License
