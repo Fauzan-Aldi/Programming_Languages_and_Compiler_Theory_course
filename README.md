@@ -62,17 +62,20 @@ Comprehensive lecture slides covering:
 **Location**: `Files/CA/CA1/phase-1-ce-tahamajs/`
 
 **Assignment Links**:
+
 - **Documentation**: [Google Docs](https://docs.google.com/document/d/1KPAIlITeqCa01SveT94TaV_eRSqzm8cw9KBq7fR50Aw/edit?tab=t.0#heading=h.3cpzrkt4m4f)
 - **Phase 1 Description**: [Google Docs](https://docs.google.com/document/d/18RIuqStWyISvjjyLEmcT2Q1JmrzZfby_Q3ltWZQgcwA/edit?tab=t.0)
 
 **Technical Implementation Details**:
 
 #### **ANTLR Grammar Development**
+
 - **Lexer Rules**: Define tokens for keywords, identifiers, literals, operators
 - **Parser Rules**: Context-free grammar for expressions, statements, declarations
 - **Grammar Structure**: Modular grammar with separate rules for different language constructs
 
 #### **AST Construction**
+
 ```java
 // Example AST Node Structure
 public abstract class Node {
@@ -100,6 +103,7 @@ public class BinaryExpression extends Expression {
 ```
 
 #### **Visitor Pattern Implementation**
+
 ```java
 public interface ASTVisitor<T> {
     T visit(BinaryExpression expr);
@@ -112,48 +116,57 @@ public interface ASTVisitor<T> {
 **Implementation Steps**:
 
 1. **Workshop 0**: SimpleLang Grammar Analysis
+
    - Study ANTLR grammar syntax
    - Understand token definitions and parsing rules
    - Analyze language constructs and precedence
 
 2. **Workshop 1**: AST Construction
+
    - Implement AST node classes
    - Create visitor interface and base visitor
    - Build AST from ANTLR parse trees
 
 3. **Phase 1 Core Implementation**:
+
    - Extend ANTLR grammar for SimpleLang
    - Implement complete AST hierarchy
    - Create AST traverser for validation
 
 **Common Implementation Challenges**:
+
 - **Grammar Conflicts**: Resolving shift-reduce and reduce-reduce conflicts
 - **AST Design**: Choosing appropriate node types and inheritance hierarchy
 - **Error Recovery**: Handling syntax errors gracefully
 - **Memory Management**: Efficient AST construction for large files
 
 **Testing Strategy**:
+
 - **Unit Tests**: Individual AST node creation and visitor traversal
 - **Integration Tests**: Full parsing pipeline from source to AST
 - **Edge Cases**: Empty files, malformed input, nested expressions
 
 **Learning Outcomes**:
+
 - ANTLR grammar development and debugging
 - Abstract data type design for language representations
 - Visitor pattern implementation for tree traversal
 - Error handling in parsing systems
 
 **Required Software**:
+
 - **IntelliJ IDEA Community Edition**: [Download](https://www.jetbrains.com/idea/download/download-thanks.html?platform=windows&code=IIC)
 - **ANTLR 4.13.1**: [Download](https://www.antlr.org/download/antlr-4.13.1-complete.jar)
 - **JDK 21.0.4**: [Download](https://download.oracle.com/java/21/archive/jdk-21.0.4_windows-x64_bin.msi)
 
 **Performance Considerations**:
+
 - **Memory Usage**: AST size proportional to source code size
 - **Parsing Speed**: Linear time complexity for well-formed grammars
 - **Error Recovery**: Minimal backtracking for efficient parsing
 
 **Deliverables**:
+
 - Complete ANTLR grammar file (`.g4`)
 - Full AST class hierarchy
 - Visitor implementations for traversal
@@ -165,11 +178,13 @@ public interface ASTVisitor<T> {
 **Location**: `Files/CA/CA2/phase-2-ce-tahamajs/`
 
 **Assignment Links**:
+
 - **Phase 2 Description**: [Google Docs](https://docs.google.com/document/d/13wGny0o6JbuuqhLIDN8PAY5SeDVgEpiIEkZ8cidPgr4/edit?usp=sharing)
 
 **Technical Implementation Details**:
 
 #### **Symbol Table Architecture**
+
 ```java
 public class SymbolTable {
     private Map<String, SymbolTableItem> items;
@@ -203,12 +218,14 @@ public class SymbolTable {
 ```
 
 #### **Scope Management**
+
 - **Global Scope**: Top-level declarations (functions, global variables)
 - **Function Scope**: Local variables and parameters
 - **Block Scope**: Variables within code blocks
 - **Nested Scopes**: Proper handling of nested blocks and functions
 
 #### **Name Resolution Algorithm**
+
 ```java
 public class NameAnalyzer implements ASTVisitor<Void> {
     private SymbolTable currentScope;
@@ -238,55 +255,65 @@ public class NameAnalyzer implements ASTVisitor<Void> {
 **Implementation Steps**:
 
 1. **Workshop 2**: Symbol Table Fundamentals
+
    - Study scope rules and name binding
    - Implement basic symbol table operations
    - Handle scope entry/exit
 
 2. **NameAnalyzer Implementation**:
+
    - Traverse AST to collect declarations
    - Build symbol table with proper scoping
    - Resolve identifier references
 
 3. **Optimizer Implementation**:
+
    - Implement optimization rules
    - Dead code elimination
    - Constant folding
    - Variable propagation
 
 **Advanced Features**:
+
 - **Forward References**: Handle function declarations before definitions
 - **Overloading**: Support for function overloading (if applicable)
 - **Namespaces**: Modular symbol organization
 - **Type Information**: Store type information in symbol table entries
 
 **Common Implementation Challenges**:
+
 - **Scope Resolution**: Correctly implementing lexical scoping rules
 - **Forward Declarations**: Handling declarations before definitions
 - **Shadowing**: Proper handling of variable shadowing
 - **Error Reporting**: Clear error messages for undefined/redefined symbols
 
 **Testing Strategy**:
+
 - **Scope Tests**: Verify correct symbol lookup in nested scopes
 - **Declaration Tests**: Check proper symbol table population
 - **Resolution Tests**: Validate identifier binding
 - **Error Tests**: Test undefined and redefined symbol detection
 
 **Learning Outcomes**:
+
 - Symbol table design and implementation
 - Scope management in programming languages
 - Name resolution algorithms
 - Static analysis techniques
 
 **Video Resources**:
+
 - **Low Quality**: [Google Drive](https://drive.google.com/file/d/1gxGHfhMG3MjxaC5Re2hMVNmle3RkflAs/view?usp=sharing)
 - **High Quality**: [Google Drive](https://drive.google.com/file/d/1qyAn0cYPI8mM4qK79ceiJbD1QKZTJ0z7/view?usp=sharing)
 
 **Performance Considerations**:
+
 - **Lookup Time**: O(1) average case with hash tables
 - **Memory Usage**: Proportional to number of symbols
 - **Scope Depth**: Minimal impact on performance for typical programs
 
 **Deliverables**:
+
 - Complete symbol table implementation with scoping
 - Name analyzer with full AST traversal
 - Optimizer with multiple optimization passes
@@ -298,11 +325,13 @@ public class NameAnalyzer implements ASTVisitor<Void> {
 **Location**: `Files/CA/CA3/`
 
 **Assignment Links**:
+
 - **Phase 3 Description**: [Google Docs](https://docs.google.com/document/d/1bbe47xOPw_rY_eOfeAAqd8rg7_jXm7ppASSr9MJVuFw/edit?usp=sharing)
 
 **Technical Implementation Details**:
 
 #### **Type System Design**
+
 ```java
 public abstract class Type {
     public abstract boolean isCompatible(Type other);
@@ -345,6 +374,7 @@ public class FunctionType extends Type {
 ```
 
 #### **Type Checking Algorithm**
+
 ```java
 public class TypeChecker implements ASTVisitor<Type> {
     private SymbolTable symbolTable;
@@ -380,6 +410,7 @@ public class TypeChecker implements ASTVisitor<Type> {
 ```
 
 #### **Vulnerability Detection**
+
 ```java
 public class VulnerabilityDetector implements ASTVisitor<Void> {
     private Set<String> initializedVariables = new HashSet<>();
@@ -408,34 +439,40 @@ public class VulnerabilityDetector implements ASTVisitor<Void> {
 **Implementation Steps**:
 
 1. **TypeEval Implementation**:
+
    - Define type hierarchy and compatibility rules
    - Implement type inference for expressions
    - Handle type promotion and coercion
 
 2. **TypeCheck Implementation**:
+
    - Traverse AST to check type constraints
    - Validate function calls and returns
    - Check assignment compatibility
 
 3. **VulnDetector Implementation**:
+
    - Implement data flow analysis
    - Detect uninitialized variable usage
    - Find potential memory leaks
    - Identify user-controlled allocations
 
 **Advanced Type Features**:
+
 - **Type Inference**: Automatic type deduction where possible
 - **Generic Types**: Support for parameterized types
 - **Union Types**: Handling multiple possible types
 - **Type Guards**: Runtime type checking constructs
 
 **Common Implementation Challenges**:
+
 - **Type Inference Complexity**: Handling complex type relationships
 - **Error Message Quality**: Providing clear, actionable error messages
 - **Performance**: Efficient type checking for large codebases
 - **Completeness**: Ensuring all type rules are properly enforced
 
 **Specific Error Patterns Detected**:
+
 - **Type Mismatches**: `int + bool`, incompatible assignments
 - **Function Calls**: Wrong argument count/types, incompatible return types
 - **Array Access**: Non-integer indices, out-of-bounds potential
@@ -443,27 +480,32 @@ public class VulnerabilityDetector implements ASTVisitor<Void> {
 - **Variable Usage**: Uninitialized variables, unused variables
 
 **Testing Strategy**:
+
 - **Type Correctness Tests**: Valid type combinations
 - **Type Error Tests**: Invalid operations that should be caught
 - **Vulnerability Tests**: Code with security issues
 - **Edge Cases**: Complex type interactions and boundary conditions
 
 **Learning Outcomes**:
+
 - Type system design and implementation
 - Static analysis techniques
 - Security vulnerability detection
 - Error reporting and diagnostics
 
 **Video Resources**:
+
 - **Low Quality**: [Google Drive](https://drive.google.com/file/d/1ccGykIJOobAFw5rC-1BwDwhTgICumaBL/view?usp=sharing)
 - **High Quality**: [Google Drive](https://drive.google.com/file/d/1oRKidzZJLKFBwny7JZ8kFJWg3QZsdcNY/view?usp=sharing)
 
 **Performance Considerations**:
+
 - **Type Checking Time**: Linear in AST size for most cases
 - **Memory Usage**: Additional space for type annotations
 - **Scalability**: Efficient algorithms for large programs
 
 **Deliverables**:
+
 - Complete type system with all primitive and composite types
 - Type checker with comprehensive error detection
 - Vulnerability detector for security issues
@@ -483,12 +525,14 @@ A complete compiler implementation for the **FunctionCraft** programming languag
 **Location**: `Files/FunctionCraft-Compiler/phase1/`
 
 **Technical Details**:
+
 - **Language Syntax**: Functional programming constructs with ML-style syntax
 - **Pattern Matching**: Algebraic data types and pattern decomposition
 - **Higher-Order Functions**: Functions as first-class citizens
 - **Immutable Data**: Pure functional data structures
 
 **Implementation Components**:
+
 ```java
 // Core language constructs
 grammar FunctionCraft;
@@ -511,6 +555,7 @@ expression : IDENTIFIER                       # Variable
 ```
 
 **Key Features Implemented**:
+
 - ANTLR grammar for complete language syntax
 - AST construction for all language constructs
 - Basic symbol table for function definitions
@@ -523,12 +568,14 @@ expression : IDENTIFIER                       # Variable
 **Location**: `Files/FunctionCraft-Compiler/phase2/`
 
 **Technical Details**:
+
 - **Scope Rules**: Lexical scoping with function boundaries
 - **Closure Analysis**: Free variable detection for closures
 - **Pattern Variable Binding**: Variables bound in pattern matches
 - **Mutual Recursion**: Support for mutually recursive functions
 
 **Implementation Features**:
+
 ```java
 public class FunctionCraftNameAnalyzer extends ASTVisitor<Void> {
     private SymbolTable currentScope;
@@ -559,6 +606,7 @@ public class FunctionCraftNameAnalyzer extends ASTVisitor<Void> {
 ```
 
 **Advanced Features**:
+
 - **Free Variable Analysis**: Detecting variables captured by closures
 - **Mutual Recursion Detection**: Handling recursive function groups
 - **Pattern Variable Scoping**: Proper scoping in pattern matches
@@ -570,12 +618,14 @@ public class FunctionCraftNameAnalyzer extends ASTVisitor<Void> {
 **Location**: `Files/FunctionCraft-Compiler/phase3/`
 
 **Technical Details**:
+
 - **Hindley-Milner Type System**: Polymorphic type inference
 - **Algebraic Data Types**: Type checking for custom types
 - **Higher-Order Types**: Function types and type constructors
 - **Type Classes**: Ad-hoc polymorphism (if implemented)
 
 **Type System Features**:
+
 ```java
 public abstract class FCType {
     public abstract boolean unify(FCType other, Substitution subst);
@@ -612,6 +662,7 @@ public class FunctionType extends FCType {
 ```
 
 **Implementation Challenges**:
+
 - **Type Inference Algorithm**: Implementing unification and constraint solving
 - **Polymorphism**: Handling generic types and type variables
 - **Type Reconstruction**: Inferring types from usage patterns
@@ -623,12 +674,14 @@ public class FunctionType extends FCType {
 **Location**: `Files/FunctionCraft-Compiler/phase4/`
 
 **Technical Details**:
+
 - **Target Architecture**: JVM bytecode generation
 - **Intermediate Representation**: Three-address code or SSA form
 - **Optimization Passes**: Constant folding, dead code elimination
 - **Runtime System**: Garbage collection, closure representation
 
 **Code Generation Strategy**:
+
 ```java
 public class JVMCodeGenerator implements ASTVisitor<String> {
     private int labelCounter = 0;
@@ -663,6 +716,7 @@ public class JVMCodeGenerator implements ASTVisitor<String> {
 ```
 
 **Advanced Features**:
+
 - **Tail Call Optimization**: Eliminating stack overflow in recursion
 - **Closure Conversion**: Representing closures as objects
 - **Pattern Match Compilation**: Efficient pattern matching code
@@ -671,23 +725,27 @@ public class JVMCodeGenerator implements ASTVisitor<String> {
 **Learning Focus**: Code generation, optimization, runtime systems
 
 **Overall Architecture**:
+
 - **Modular Design**: Separate phases with clear interfaces
 - **Extensible Framework**: Easy to add new language features
 - **Comprehensive Testing**: Test suite covering all phases
 - **Documentation**: Detailed design documents and API references
 
 **Performance Characteristics**:
+
 - **Compilation Speed**: Efficient parsing and analysis
 - **Generated Code Quality**: Optimized output for target platform
 - **Memory Usage**: Minimal compilation overhead
 - **Scalability**: Handles large source files efficiently
 
 ### SimpleLang Compiler - Complete Implementation
+
 **Location**: `Files/CA/PLC/`
 
 This is the most comprehensive compiler implementation in the course, featuring advanced type analysis, semantic checking, and vulnerability detection for a C-like programming language called SimpleLang.
 
 #### Core Language Features
+
 - **C-like Syntax**: Familiar imperative programming constructs
 - **Static Typing**: Compile-time type checking with inference
 - **Memory Management**: Manual memory management with pointers
@@ -695,6 +753,7 @@ This is the most comprehensive compiler implementation in the course, featuring 
 - **Data Structures**: Arrays, structs, and basic types
 
 #### Advanced Analysis Features
+
 - **Comprehensive Type System**: Full type checking with detailed error reporting
 - **Security Vulnerability Detection**: Static analysis for common security issues
 - **Semantic Analysis**: Deep semantic checking beyond syntax
@@ -703,6 +762,7 @@ This is the most comprehensive compiler implementation in the course, featuring 
 #### Technical Architecture
 
 ##### **AST Node Hierarchy**
+
 ```java
 public abstract class Node {
     protected int lineNumber;
@@ -751,6 +811,7 @@ public class AssignmentStatement extends Statement {
 ```
 
 ##### **Symbol Table Implementation**
+
 ```java
 public class SymbolTable {
     private Map<String, SymbolTableItem> table;
@@ -790,6 +851,7 @@ public class SymbolTable {
 ```
 
 ##### **Type System Design**
+
 ```java
 public abstract class Type {
     public abstract boolean isCompatible(Type other);
@@ -852,6 +914,7 @@ public class ArrayType extends Type {
 ```
 
 ##### **Type Analysis Implementation**
+
 ```java
 public class TypeAnalyzer implements ASTVisitor<Type> {
     private SymbolTable symbolTable;
@@ -925,6 +988,7 @@ public class TypeAnalyzer implements ASTVisitor<Type> {
 ```
 
 ##### **Vulnerability Detection System**
+
 ```java
 public class VulnerabilityDetector implements ASTVisitor<Void> {
     private Set<String> declaredVars = new HashSet<>();
@@ -997,22 +1061,26 @@ public class VulnerabilityDetector implements ASTVisitor<Void> {
 #### Specific Vulnerability Patterns Detected
 
 **Memory Safety Issues**:
+
 - **Uninitialized Variables**: Variables used before assignment
 - **Memory Leaks**: Allocated memory never freed
 - **Double Free**: Attempting to free already freed memory
 - **Use After Free**: Accessing freed memory locations
 
 **Buffer Overflow Vulnerabilities**:
+
 - **User-Controlled Allocation**: `malloc(user_input)` without bounds checking
 - **Array Bounds**: Access beyond array limits
 - **String Operations**: Unsafe string manipulation
 
 **Type Safety Issues**:
+
 - **Type Confusion**: Dangerous type conversions
 - **Null Pointer Dereference**: Accessing null pointers
 - **Invalid Casts**: Unsafe type casting operations
 
 #### Error Reporting System
+
 ```java
 public class CompileError {
     private int line;
@@ -1041,6 +1109,7 @@ public class CompileError {
 ```
 
 #### Testing Framework
+
 ```java
 public class CompilerTestRunner {
     public static void main(String[] args) {
@@ -1093,18 +1162,21 @@ public class CompilerTestRunner {
 ```
 
 #### Performance Characteristics
+
 - **Compilation Time**: O(n) for parsing, O(n) for analysis phases
 - **Memory Usage**: O(n) space for AST and symbol tables
 - **Scalability**: Efficient for programs up to 10,000+ lines
 - **Error Recovery**: Continues analysis after errors for comprehensive reporting
 
 #### Extensibility Features
+
 - **Plugin Architecture**: Easy to add new analysis passes
 - **Configurable Rules**: Customizable vulnerability detection rules
 - **Multiple Output Formats**: JSON, XML, plain text error reporting
 - **IDE Integration**: Structured error information for editor integration
 
 #### Advanced Features
+
 - **Incremental Compilation**: Support for partial recompilation
 - **Cross-Module Analysis**: Inter-procedural analysis capabilities
 - **Optimization Hints**: Suggestions for code improvements
@@ -1113,6 +1185,7 @@ public class CompilerTestRunner {
 This implementation represents a production-quality compiler frontend with comprehensive static analysis capabilities, suitable for educational purposes and as a foundation for more advanced compiler projects.
 
 #### Project Architecture
+
 ```
 PLC/
 ├── .github/
@@ -1185,21 +1258,25 @@ PLC/
 ### Development Tools
 
 - **Version Control**: Git
+
   - Branching strategy: feature branches for assignments
   - Commit conventions: descriptive messages with issue references
   - Code review: Pull request based submission system
 
 - **Testing Frameworks**:
+
   - **JUnit**: Unit testing for individual components
   - **Custom Test Runners**: Specialized testing for compiler phases
   - **Differential Testing**: Compare outputs against reference implementations
 
 - **Documentation**:
+
   - **Markdown**: README files and documentation
   - **Javadoc**: API documentation generation
   - **PlantUML**: Architecture diagrams and flowcharts
 
 - **CI/CD Pipeline**:
+
   - **GitHub Actions**: Automated testing and validation
   - **Classroom Workflows**: Assignment submission and grading automation
   - **Code Quality Checks**: Automated linting and formatting
@@ -1207,6 +1284,7 @@ PLC/
 ### Libraries and Dependencies
 
 #### **ANTLR Runtime Library**
+
 ```xml
 <!-- Maven dependency for ANTLR -->
 <dependency>
@@ -1215,16 +1293,19 @@ PLC/
     <version>4.13.1</version>
 </dependency>
 ```
+
 - **Purpose**: Runtime support for generated parsers and lexers
 - **Key Classes**: `Lexer`, `Parser`, `TokenStream`, `ParseTree`
 - **Integration**: Automatic code generation from grammar files
 
 #### **Testing Libraries**
+
 - **JUnit 5**: Modern testing framework with annotations
 - **AssertJ**: Fluent assertions for better test readability
 - **Mockito**: Mocking framework for dependency injection testing
 
 #### **Utility Libraries**
+
 - **Guava**: Google core libraries for collections and utilities
 - **Apache Commons**: Common utilities for string manipulation, I/O
 - **Jackson**: JSON processing for configuration and output formatting
@@ -1232,12 +1313,15 @@ PLC/
 ### Development Environment Setup
 
 #### **IntelliJ IDEA Configuration**
+
 1. **Install ANTLR Plugin**:
+
    ```
    File > Settings > Plugins > Marketplace > Search "ANTLR v4" > Install
    ```
 
 2. **Configure ANTLR**:
+
    ```
    File > Settings > Languages & Frameworks > ANTLR v4
    - Set ANTLR jar location
@@ -1245,6 +1329,7 @@ PLC/
    ```
 
 3. **Project Structure**:
+
    ```
    src/
    ├── main/java/     # Source code
@@ -1253,6 +1338,7 @@ PLC/
    ```
 
 #### **Command Line Development**
+
 ```bash
 # Generate parser from grammar
 antlr4 -visitor -listener -package com.compiler SimpleLang.g4
@@ -1265,6 +1351,7 @@ java -cp "antlr-4.13.1-complete.jar:." com.compiler.SimpleLang input.sl
 ```
 
 #### **Build Automation**
+
 ```xml
 <!-- pom.xml for Maven projects -->
 <project>
@@ -1298,16 +1385,19 @@ java -cp "antlr-4.13.1-complete.jar:." com.compiler.SimpleLang input.sl
 ### Tool Integration
 
 #### **Version Control Integration**
+
 - **Git Hooks**: Pre-commit hooks for code quality checks
 - **GitHub Integration**: Issue tracking and project management
 - **Branch Protection**: Require reviews for main branch merges
 
 #### **Code Quality Tools**
+
 - **Checkstyle**: Code style and formatting enforcement
 - **SpotBugs**: Static analysis for potential bugs
 - **PMD**: Code quality and complexity analysis
 
 #### **Performance Monitoring**
+
 - **JProfiler**: Memory and CPU profiling
 - **VisualVM**: JVM monitoring and troubleshooting
 - **GC Logs**: Garbage collection analysis
@@ -1315,6 +1405,7 @@ java -cp "antlr-4.13.1-complete.jar:." com.compiler.SimpleLang input.sl
 ### Troubleshooting Common Issues
 
 #### **ANTLR Generation Issues**
+
 ```bash
 # Clear generated files
 rm -rf gen/
@@ -1324,6 +1415,7 @@ antlr4 -visitor -listener -long-messages SimpleLang.g4
 ```
 
 #### **Classpath Problems**
+
 ```bash
 # Verify ANTLR jar
 ls -la antlr-4.13.1-complete.jar
@@ -1333,12 +1425,14 @@ java -cp "antlr-4.13.1-complete.jar:." -version
 ```
 
 #### **Memory Issues**
+
 ```java
 // Increase JVM memory for large grammars
 java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
 ```
 
 #### **IDE Synchronization**
+
 - **Invalidate Caches**: File > Invalidate Caches / Restart
 - **Reimport Project**: Maven/Gradle reimport
 - **Clean Build**: Delete target/ or build/ directories
@@ -1346,26 +1440,31 @@ java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
 ### Recommended Development Workflow
 
 1. **Grammar Development**:
+
    - Write ANTLR grammar (.g4 files)
    - Generate parser/lexer code
    - Test parsing with sample inputs
 
 2. **AST Construction**:
+
    - Implement AST node classes
    - Create AST builder visitor
    - Validate AST structure
 
 3. **Analysis Phases**:
+
    - Implement symbol table
    - Add type checking
    - Integrate vulnerability detection
 
 4. **Testing**:
+
    - Write unit tests for components
    - Create integration tests
    - Validate against specifications
 
 5. **Documentation**:
+
    - Update README files
    - Generate API documentation
    - Create user guides
@@ -1429,18 +1528,23 @@ PLC/
 ### Prerequisites
 
 #### **System Requirements**
+
 - **Operating System**: Windows 10+, macOS 10.14+, Ubuntu 18.04+
 - **RAM**: Minimum 4GB, Recommended 8GB+
 - **Disk Space**: 2GB free space for tools and projects
 - **Network**: Internet connection for downloads and Git operations
 
 #### **Java Development Kit (JDK)**
+
 - **Version**: JDK 8 or higher (JDK 11+ recommended)
-- **Distributions**: 
+- **Distributions**:
+
   - Oracle JDK (commercial)
   - OpenJDK (free, recommended)
   - Adoptium Temurin (Eclipse foundation)
+
 - **Installation**:
+
   ```bash
   # Ubuntu/Debian
   sudo apt update
@@ -1453,12 +1557,14 @@ PLC/
   ```
 
 - **Verification**:
+
   ```bash
   java -version
   javac -version
   ```
 
 #### **ANTLR 4.13.1**
+
 - **Download**: https://www.antlr.org/download/antlr-4.13.1-complete.jar
 - **Installation**: Place JAR file in project utilities/ directory
 - **Verification**:
@@ -1467,6 +1573,7 @@ PLC/
   ```
 
 #### **IntelliJ IDEA**
+
 - **Edition**: Community (free) or Ultimate
 - **Download**: https://www.jetbrains.com/idea/download/
 - **Memory Settings**: Increase heap size for large projects
@@ -1477,7 +1584,9 @@ PLC/
   ```
 
 #### **Git**
+
 - **Installation**:
+
   ```bash
   # Ubuntu/Debian
   sudo apt install git
@@ -1489,6 +1598,7 @@ PLC/
   ```
 
 - **Configuration**:
+
   ```bash
   git config --global user.name "Your Name"
   git config --global user.email "your.email@example.com"
@@ -1499,6 +1609,7 @@ PLC/
 #### **Step-by-Step Installation Guide**
 
 1. **Install JDK**:
+
    ```bash
    # Verify installation
    java -version
@@ -1506,6 +1617,7 @@ PLC/
    ```
 
 2. **Download ANTLR**:
+
    ```bash
    # Create utilities directory
    mkdir -p utilities
@@ -1516,10 +1628,12 @@ PLC/
    ```
 
 3. **Install IntelliJ IDEA**:
+
    - Download and install from JetBrains website
    - Launch IDEA and complete initial setup
 
 4. **Install ANTLR Plugin**:
+
    ```
    File > Settings > Plugins > Marketplace
    Search: "ANTLR v4"
@@ -1528,6 +1642,7 @@ PLC/
    ```
 
 5. **Configure ANTLR in IntelliJ**:
+
    ```
    File > Settings > Languages & Frameworks > ANTLR v4
    - ANTLR jar file: /path/to/utilities/antlr-4.13.1-complete.jar
@@ -1538,6 +1653,7 @@ PLC/
 #### **Project Setup for Each Assignment**
 
 ##### **CA1 Setup**
+
 ```bash
 # Clone assignment repository
 git clone <ca1-repository-url>
@@ -1556,6 +1672,7 @@ idea .
 ```
 
 ##### **CA2 Setup**
+
 ```bash
 # Similar to CA1, but add symbol table package
 mkdir -p src/main/java/symboltable
@@ -1566,6 +1683,7 @@ mkdir -p src/main/java/visitor
 ```
 
 ##### **CA3 Setup**
+
 ```bash
 # Add type analysis packages
 mkdir -p src/main/java/typeanalyzer
@@ -1579,6 +1697,7 @@ mkdir -p tests/vuln
 #### **Importing Existing Projects**
 
 1. **Open Project in IntelliJ**:
+
    ```
    File > Open
    Select project directory
@@ -1586,6 +1705,7 @@ mkdir -p tests/vuln
    ```
 
 2. **Configure Project Structure**:
+
    ```
    File > Project Structure
    - Project SDK: Select installed JDK
@@ -1594,6 +1714,7 @@ mkdir -p tests/vuln
    ```
 
 3. **Mark Source Directories**:
+
    ```
    Right-click src/main/java > Mark Directory as > Sources Root
    Right-click src/test/java > Mark Directory as > Test Sources Root
@@ -1604,10 +1725,12 @@ mkdir -p tests/vuln
 #### **General Build Process**
 
 1. **Automatic ANTLR Generation**:
+
    - IntelliJ automatically generates parser/lexer when .g4 files change
    - Manual generation: Right-click .g4 file > Generate ANTLR Recognizer
 
 2. **Compilation**:
+
    ```bash
    # Compile all sources
    javac -cp "utilities/antlr-4.13.1-complete.jar" \
@@ -1616,6 +1739,7 @@ mkdir -p tests/vuln
    ```
 
 3. **Create JAR** (optional):
+
    ```bash
    jar cfe compiler.jar com.compiler.Main -C build/classes .
    ```
@@ -1650,6 +1774,7 @@ echo "Build complete!"
 #### **IDE Build Configuration**
 
 **IntelliJ Run Configuration**:
+
 ```
 Run > Edit Configurations > +
 - Name: Compile Project
@@ -1711,6 +1836,7 @@ mvn surefire-report:report
 #### **Common Issues and Solutions**
 
 ##### **ANTLR Generation Fails**
+
 ```bash
 # Check ANTLR installation
 java -cp antlr-4.13.1-complete.jar org.antlr.v4.Tool
@@ -1721,6 +1847,7 @@ java -cp antlr-4.13.1-complete.jar org.antlr.v4.Tool \
 ```
 
 ##### **Class Not Found Errors**
+
 ```bash
 # Check classpath
 echo $CLASSPATH
@@ -1730,6 +1857,7 @@ java -cp ".:utilities/antlr-4.13.1-complete.jar:build/classes" Main
 ```
 
 ##### **Memory Issues**
+
 ```bash
 # Increase JVM memory
 java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
@@ -1739,11 +1867,13 @@ java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
 ```
 
 ##### **Grammar Conflicts**
+
 - **Shift/Reduce Conflicts**: Review operator precedence
 - **Reduce/Reduce Conflicts**: Eliminate ambiguous grammar rules
 - **Debug**: Use `antlr4 -long-messages Grammar.g4`
 
 ##### **Symbol Resolution Issues**
+
 - **Undefined Symbols**: Check import statements
 - **Duplicate Symbols**: Verify package declarations
 - **Scope Issues**: Review symbol table implementation
@@ -1751,6 +1881,7 @@ java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
 #### **Debugging Techniques**
 
 1. **Parser Debugging**:
+
    ```java
    // Enable parser tracing
    parser.setTrace(true);
@@ -1760,6 +1891,7 @@ java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
    ```
 
 2. **AST Debugging**:
+
    ```java
    // Print AST structure
    ASTPrinter printer = new ASTPrinter();
@@ -1767,6 +1899,7 @@ java -Xmx2g -Xms512m -cp "antlr-4.13.1-complete.jar:." Main
    ```
 
 3. **Symbol Table Debugging**:
+
    ```java
    // Print symbol table contents
    symbolTable.printContents();
@@ -1860,6 +1993,7 @@ public void testTypeMismatchError() {
 ```
 
 **Coverage Areas**:
+
 - AST node creation and validation
 - Symbol table operations (insert, lookup, scoping)
 - Type checking algorithms for all operators
@@ -1911,6 +2045,7 @@ public void testVulnerabilityDetection() {
 ```
 
 **Test Scenarios**:
+
 - Complete program compilation from source to analysis
 - Multi-file project compilation
 - Cross-module symbol resolution
@@ -1998,6 +2133,7 @@ def add(x: Int, y: Int): Int = x + y
 ```
 
 **Test Categories**:
+
 - **Syntax Tests**: Valid/invalid syntax parsing
 - **Semantic Tests**: Name resolution and type checking
 - **Runtime Tests**: Code generation validation
@@ -2033,6 +2169,7 @@ int array_access(int arr[], int index) {
 ```
 
 **Test File Naming Convention**:
+
 - `TypeCheck-*.cpy`: Type compatibility tests
 - `Vuln-*.cpy`: Security vulnerability tests
 - `Semantic-*.cpy`: General semantic analysis tests
@@ -2041,6 +2178,7 @@ int array_access(int arr[], int index) {
 ### Testing Frameworks and Tools
 
 #### **JUnit 5 Setup**
+
 ```xml
 <!-- pom.xml -->
 <dependencies>
@@ -2072,6 +2210,7 @@ public abstract class CompilerTestBase {
 ```
 
 #### **Parameterized Tests**
+
 ```java
 @ParameterizedTest
 @ValueSource(strings = {
@@ -2103,6 +2242,7 @@ public void testTypeErrors(String code, String expectedError) {
 ```
 
 #### **Custom Test Runners**
+
 ```java
 public class CompilerTestRunner {
     public static TestResult runTestFile(String testFilePath) {
@@ -2137,6 +2277,7 @@ public class CompilerTestRunner {
 ### Test Automation
 
 #### **Continuous Integration**
+
 ```yaml
 # .github/workflows/test.yml
 name: Test Suite
@@ -2149,8 +2290,8 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-java@v3
         with:
-          java-version: '11'
-          distribution: 'temurin'
+          java-version: "11"
+          distribution: "temurin"
 
       - name: Run tests
         run: mvn test
@@ -2163,6 +2304,7 @@ jobs:
 ```
 
 #### **Test Data Generation**
+
 ```java
 public class TestDataGenerator {
     public static String generateLargeProgram(int numFunctions) {
@@ -2202,6 +2344,7 @@ public class TestDataGenerator {
 ### Validation Strategies
 
 #### **Golden File Testing**
+
 ```java
 @Test
 public void testAgainstGoldenOutput() throws IOException {
@@ -2219,6 +2362,7 @@ public void testAgainstGoldenOutput() throws IOException {
 ```
 
 #### **Property-Based Testing**
+
 ```java
 @Property
 public void testArithmeticCommutativity(@ForAll int a, @ForAll int b) {
@@ -2234,6 +2378,7 @@ public void testArithmeticCommutativity(@ForAll int a, @ForAll int b) {
 ```
 
 #### **Mutation Testing**
+
 ```java
 @Test
 public void testMutationResistance() {
@@ -2259,6 +2404,7 @@ public void testMutationResistance() {
 ### Performance Benchmarking
 
 #### **Compilation Metrics**
+
 ```java
 public class PerformanceBenchmark {
     @Benchmark
@@ -2278,6 +2424,7 @@ public class PerformanceBenchmark {
 ```
 
 #### **Memory Profiling**
+
 ```java
 public class MemoryProfiler {
     public static void profileCompilation(String sourceCode) {
@@ -2309,6 +2456,7 @@ public class MemoryProfiler {
 ### Running Tests
 
 #### **Command Line Testing**
+
 ```bash
 # Run all tests
 mvn test
@@ -2327,12 +2475,14 @@ mvn test -Dtest=FailingTest -DforkCount=0 -DreuseForks=false
 ```
 
 #### **IDE Testing**
+
 - **IntelliJ**: Right-click test class > Run Tests
 - **Debug Tests**: Set breakpoints in test methods
 - **Coverage**: Run with coverage to see untested code
 - **Test Templates**: Use live templates for common test patterns
 
 #### **Continuous Testing**
+
 ```bash
 # Watch mode for development
 mvn test -Dtest=TypeAnalyzerTest -DforkCount=0 -DreuseForks=false
@@ -2484,10 +2634,71 @@ This is an educational repository for course assignments. Contributions should b
 
 ## License
 
-This repository contains academic materials and student assignments. All content is protected under academic integrity policies and is not licensed for external commercial use.
+### Academic License
+
+This repository contains educational materials and student assignments for the **Programming Language Concepts (PLC)** course. The content is provided for learning purposes and is subject to the following terms:
+
+#### Educational Use
+
+- **Permitted Use**: Study, reference, and learning from the implementations
+- **Academic Integrity**: Code should not be copied for other students' assignments
+- **Citation Required**: If referencing this work, proper attribution must be given
+- **No Commercial Use**: This work may not be used for commercial purposes without explicit permission
+
+#### Code License
+
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
+
+```
+MIT License
+
+Copyright (c) 2025 [Your Name/University of Tehran]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Academic Integrity Statement
+
+**Important Notice**: This repository represents individual academic work completed as part of coursework requirements. All implementations were developed following course guidelines and academic standards.
+
+- **Original Work**: All code represents original student development
+- **Proper Attribution**: External resources and references are properly cited
+- **Ethical Use**: This work should serve as a learning resource, not as a shortcut for others' assignments
+- **Institutional Policies**: Users are responsible for complying with their institution's academic integrity policies
+
+### Third-Party Components
+
+This project includes or references the following third-party components:
+
+- **ANTLR 4.13.1**: BSD License - Copyright (c) 2012-2023 The ANTLR Project
+- **JUnit**: Eclipse Public License 1.0
+- **OpenJDK**: GNU General Public License, version 2, with the Classpath Exception
+
+### Disclaimer
+
+The implementations in this repository are educational in nature and may not be suitable for production use. They are provided "as is" without any warranties or guarantees of correctness, completeness, or fitness for any particular purpose.
 
 ---
 
-**Last Updated**: September 24, 2025
-**Repository**: PLC Course Materials
-**Maintainer**: [Student Name]
+**Repository**: PLC Course Materials - Programming Language Concepts  
+**Institution**: University of Tehran  
+**Course**: Programming Language Concepts (PLC)  
+**Academic Year**: 2024-2025  
+**Last Updated**: September 24, 2025  
+**Maintainer**: [Student Name] - PLC Course Repository
