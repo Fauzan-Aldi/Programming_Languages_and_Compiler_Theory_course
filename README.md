@@ -1,4 +1,4 @@
-# Programming Language Concepts (PLC) - Course Repository
+# Programming Languages and Compiler Theory (PLC) - Course Repository
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@
 
 ## Overview
 
-This repository contains comprehensive materials, assignments, and implementations for the **Programming Language Concepts (PLC)** course. The course provides a deep dive into the theory and practice of programming language design, implementation, and compilation through hands-on compiler construction projects.
+This repository contains comprehensive materials, assignments, and implementations for the **Programming Languages and Compiler Theory (PLC)** course. The course provides a deep dive into the theory and practice of programming language design, implementation, and compilation through hands-on compiler construction projects.
 
 The repository encompasses a complete learning journey from basic language concepts to advanced compiler techniques, including lexical analysis, parsing, semantic analysis, type checking, and code generation.
 
@@ -2589,7 +2589,7 @@ This repository contains academic work for the PLC course. All implementations r
 ## Course Information
 
 - **Course Code**: PLC
-- **Course Title**: Programming Language Concepts
+- **Course Title**: Programming Languages and Compiler Theory
 - **Institution**: [University Name]
 - **Semester**: Spring 2025
 - **Instructor**: [Instructor Name]
@@ -2636,7 +2636,7 @@ This is an educational repository for course assignments. Contributions should b
 
 ### Academic License
 
-This repository contains educational materials and student assignments for the **Programming Language Concepts (PLC)** course. The content is provided for learning purposes and is subject to the following terms:
+This repository contains educational materials and student assignments for the **Programming Languages and Compiler Theory (PLC)** course. The content is provided for learning purposes and is subject to the following terms:
 
 #### Educational Use
 
@@ -2696,9 +2696,9 @@ The implementations in this repository are educational in nature and may not be 
 
 ---
 
-**Repository**: PLC Course Materials - Programming Language Concepts  
+**Repository**: PLC Course Materials - Programming Languages and Compiler Theory  
 **Institution**: University of Tehran  
-**Course**: Programming Language Concepts (PLC)  
+**Course**: Programming Languages and Compiler Theory (PLC)  
 **Academic Year**: 2024-2025  
 **Last Updated**: September 24, 2025  
 **Maintainer**: [Student Name] - PLC Course Repository

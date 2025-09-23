@@ -1,85 +1,63 @@
-Phase 3 Assignment Link
-[https://docs.google.com/document/d/1bbe47xOPw_rY_eOfeAAqd8rg7_jXm7ppASSr9MJVuFw/edit?usp=sharing](https://docs.google.com/document/d/1bbe47xOPw_rY_eOfeAAqd8rg7_jXm7ppASSr9MJVuFw/edit?usp=sharing)
+# CA3 — Phase 3: Type Analysis & Vulnerability Detection
 
-Complete the project in this order:
-1- Work with section 4-TypeAnalysis from SimpleLang
-2- Implement VulnDetector class
-3- Implement TypeEval class
-4- Implement TypeCheck class
+## Overview
 
-Refer to GitHub Classroom instructions for uploading your code.
+Phase 3 adds type analysis and basic static vulnerability detection to the compiler pipeline:
 
-Good luck.
+- Implement `TypeEval` / `TypeChecker` to determine expression and function types
+- Implement `VulnDetector` to find uninitialized variables, user-controlled allocations, and memory leaks
+- Report type errors and vulnerabilities in the required formats
 
-Low Quality
-[https://drive.google.com/file/d/1ccGykIJOobAFw5rC-1BwDwhTgICumaBL/view?usp=sharing](https://drive.google.com/file/d/1ccGykIJOobAFw5rC-1BwDwhTgICumaBL/view?usp=sharing)
+## Links
 
-High Quality
-[https://drive.google.com/file/d/1oRKidzZJLKFBwny7JZ8kFJWg3QZsdcNY/view?usp=sharing](https://drive.google.com/file/d/1oRKidzZJLKFBwny7JZ8kFJWg3QZsdcNY/view?usp=sharing)
+- Phase 3 description: [https://docs.google.com/document/d/1bbe47xOPw_rY_eOfeAAqd8rg7_jXm7ppASSr9MJVuFw](https://docs.google.com/document/d/1bbe47xOPw_rY_eOfeAAqd8rg7_jXm7ppASSr9MJVuFw)
 
+## Prerequisites
 
+- Completion of Phases 1 and 2 (working AST and NameAnalyzer)
+- Java 11+, testing framework (JUnit recommended)
 
-### **Third Computer Assignment**
+## Errors and vulnerabilities to detect
 
-**Compiler Design Course**
+### Type errors (examples):
 
-**Spring 1404**
+- `ArgumentTypeMismatch` — function call arguments don't match parameter types
+- `NonSameOperands` — operands to an operator have incompatible types
+- `ReturnTypeMismatch` — a function returns a value incompatible with its declared return type
 
-## **Table of Contents**
+### Vulnerabilities (CE students):
 
-1. **Table of Contents** ................................................................................... 1
-2. **Introduction** ........................................................................................... 2
-3. **Vulnerabilities to be Analyzed (For Computer Engineering students only)** ... 2
-   1. Failure to free memory allocated with `malloc`
-   2. Use of an uninitialized variable (`UninitializedVariable`)
-   3. Memory allocation with user input (`UserControlledMalloc`)
-4. **Type Check Errors** .............................................................................. 4
-   1. Type mismatch of arguments with defined parameters (`ArgumentTypeMismatch`)
-   2. Operands of an operator do not have the same type (`NonSameOperands`)
-   3. Mismatch between the return value's type and the function's declared return type (`ReturnTypeMismatch`)
+- `UninitializedVariable` — use of a variable before initialization
+- `UserControlledMalloc` — `malloc` with user-controlled size (without validation)
+- `MemoryLeak` — allocated memory not freed on all paths
 
----
+## Implementation notes
 
-### **Introduction**
+- When type errors are present, collect and print all type errors (do not stop at first error).
+- Each error or vulnerability should include location (line/column or line number) and a short description or error code consistent with the tests.
+- Consider dataflow analysis for MemoryLeak detection (track allocation sites and free operations per function / path).
 
-In the second phase of the project, **Name Analysis** errors were checked, and several optimizations were applied to the AST. In this phase, we intend to check for **type errors** and also analyze some security **vulnerabilities** that can occur in the CPY language.
+## Deliverables
 
-To complete this phase, you will create `TypeChecker` and `VulnAnalysis` visitors. When an error is detected, you should create a new instance of the corresponding error, add it to an array (e.g., `typeErrors`), and finally, print all detected errors.
+- `TypeChecker` implementation (visitor) and related type classes
+- `VulnDetector` implementation and vulnerability report generator
+- Unit and integration tests showing detection of each error/vulnerability type
 
----
+## Testing and example run
 
-### **Vulnerabilities to be Analyzed (For Computer Engineering students only)**
+```bash
+# compile
+javac -cp utilities/antlr-4.13.1-complete.jar -d build/classes src/**/*.java
 
-You are expected to implement checks for the following vulnerabilities:
+# run type checker and vuln detector
+java -cp "utilities/antlr-4.13.1-complete.jar:build/classes" com.compiler.SimpleLang -phase3 tests/type/ArgumentMismatch-1.cpy
+```
 
-#### **1. Failure to free memory allocated with `malloc`**
+## Output formats
 
-This error indicates a  **Memory Leak** . It occurs when a block of memory is reserved using `malloc` but is never subsequently released using `free`.
+- Type errors: one-per-line with format including line number and error description (see sample outputs in `tests/type`)
+- Vulnerabilities: one-per-line with error code/name and location (see `tests/vuln`)
 
-#### **2. Use of an uninitialized variable (`UninitializedVariable`)**
+## Support
 
-This error indicates that a variable has been used before it was assigned an initial value. This can lead to unpredictable program behavior.
-
-#### **3. Memory allocation with user input (`UserControlledMalloc`)**
-
-This vulnerability occurs when the size argument for a `malloc` call is controlled directly or indirectly by user input. If the input value is not properly validated, the memory allocation process can be exploited.
-
----
-
-### **Type Check Errors**
-
-You are expected to implement checks for the following type errors:
-
-#### **1. Type mismatch of arguments with defined parameters (`ArgumentTypeMismatch`)**
-
-This **type error** occurs at compile time when the type of an argument sent to a function does not match the type of the corresponding parameter in the function's definition.
-
-#### **2. Operands of an operator do not have the same type (`NonSameOperands`)**
-
-This error occurs when the operands for a single operator have incompatible types. For example, adding an integer to a string is not a valid operation and would cause this error.
-
-#### **3. Mismatch between the return value's type and the function's declared return type (`ReturnTypeMismatch`)**
-
-This error occurs when the type of the value a function returns does not match the function's declared return type. For example, a function declared to return an integer that instead attempts to return a floating-point number or a string.
-
-Good luck.
+For subtle behavior (e.g., interprocedural leaks), document assumptions in your code comments and README. Ask course staff for clarifications if a test behaves ambiguously.

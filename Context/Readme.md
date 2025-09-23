@@ -1,102 +1,105 @@
+# PLC - Competition Questions (Context)
 
-In the name of God
+This document contains the competition / exercise problems used in the Compiler Design course (PLC). It describes each problem, required outputs, and how to run/verify solutions using an SMT solver (Z3). The README is intended to be concise and machine-friendly for students who will implement automated solvers.
 
-Competition Questions for the Compiler Design Course
+## Overview
 
-Spring 1404
+Contents:
 
-### **Table of Contents**
+- Sudoku (SMT encoding)
+- Eight Trucks (packing optimization)
+- Bounded Model Checking (program reachability)
 
-* **Important Notes** ................................................................ 2
-* **Introduction** ........................................................................ 3
-* **Sudoku** ................................................................................ 4
-* **Eight Trucks** ....................................................................... 5
-* **Bounded Model Checking** .................................................. 6
+Each problem includes: a clear statement, expected output format, and hints about how to encode the problem for automated solving (Z3).
 
----
+## Prerequisites
 
-### **Important Notes**
+- Java 11+ or newer (for course tools and examples)
+- Z3 (recommended version: 4.14.x)
+- Python 3.8+ (optional helpers)
 
-* Submission will be conducted  **in person** , and you must be able to explain your code during the submission.
-* The final output of your code is not the most critical part; what's important is that you can  **explain how you solved the problem by converting it into a SAT problem** .
-* In the event of any academic dishonesty (plagiarism), a score of zero will be recorded.
-* Please note that the outputs will be tested automatically, so the output format must **exactly match** the specifications provided.
+## Installing Z3 (cross-platform)
 
----
+macOS (Homebrew):
 
-### **Introduction**
-
-**Symbolic Model Checking** is a Formal Verification technique used to verify the correctness and security of software and hardware systems. This technique is widely used in many different sectors to ensure the reliability of complex systems. It involves symbolically modeling systems and automating the verification process. One of the tools used for this purpose is Z3.
-
-#### **What is Z3?**
-
-Z3 is a powerful **Theorem Prover** developed by Microsoft Research. This tool is used for automated reasoning, meaning it can check whether a set of logical propositions and constraints are satisfiable.
-
-#### **Constraint Solving**
-
-In Z3, you define a series of constraints or logical propositions (e.g., `x + y < 10`, `x > 0`), and Z3 checks:
-
-* Does a combination of values exist that satisfies all constraints? ( **SAT** )
-* Or does no such combination exist? ( **UNSAT** )
-* Or is the problem too complex for it to conclude? ( **UNKNOWN** )
-
-If a solution exists, Z3 can produce a  **model** : an example assignment of values to the variables that satisfies all the constraints.
-
----
-
-### **Sudoku**
-
-The table below is a standard Sudoku puzzle where the numbers 1 to 9 must appear only once in each row, column, and 3x3 block.
-
-The symbols `>` and `0` have been added to the Sudoku table:
-
-* The `>` symbol means that the number on the right is **greater than** the number on the left.
-* The `0` symbol means that the two numbers on either side of this symbol are  **consecutive** , meaning they have a difference of exactly 1.
-
-Just like a regular Sudoku, this puzzle has a unique solution, and the goal is to find it. Solving the table manually would be very time-consuming (though you can try!), but the objective is to solve it using  **SMT Solving** .
-
-For the final answer, you must return the  **9 numbers of the bottom-most row** .
-
----
-
-### **Eight Trucks**
-
-#### **Part 1:**
-
-8 trucks carrying cargo must deliver their loads to a magic factory. Each truck has a capacity of **8000 kg** and can carry a maximum of  **8 packages** . The following loads must be delivered:
-
-**These are "at least" requirements:**
-
-* 4 packages of lettuce (each package is 800 kg)
-* 1 package of tomatoes (each tomato package is 1100 kg)
-* 8 packages of cucumbers (each cucumber package is 1000 kg)
-* 10 packages of carrots (each carrot package is 2500 kg)
-* 20 packages of cabbage (each cabbage package is 200 kg)
-
-**Additional Constraints:**
-
-* Cucumbers must be kept cool, and only  **3 of the 8 trucks are equipped with coolers** .
-* Since lettuce is very fragile and valuable,  **no 2 packages of lettuce can be placed in the same truck** .
-
-You must calculate the **maximum number of tomato packages** that can be delivered.
-
-*Hint: If you do not use the `maximize` command, you will need to run the program multiple times and perform a binary search on the possible answers.*
-
-#### **Part 2:**
-
-Solve the problem from Part 1 with the following additional requirement:
-
-* Since tomatoes and carrots do not get along,  **they cannot be placed in the same truck** .
-
-As in Part 1, you must calculate the **maximum number of tomato packages** that can be delivered.
-
----
-
-### **Bounded Model Checking**
-
-Consider the following piece of code:
-
+```bash
+brew install z3
 ```
+
+Linux (Ubuntu/Debian):
+
+```bash
+sudo apt update
+sudo apt install z3
+# or download from https://github.com/Z3Prover/z3/releases
+```
+
+Windows:
+
+- Download the appropriate release from https://github.com/Z3Prover/z3/releases and follow the included instructions. If you need `libz3java` for Java bindings, place it on your PATH and/or the project directory as required by your platform.
+
+Verify Z3 is installed:
+
+```bash
+z3 --version
+```
+
+## Problem 1 — Sudoku (SMT)
+
+Goal: encode a Sudoku-like puzzle using SMT and find the unique solution. The variant used here has two additional symbols:
+
+- `>` between two adjacent cells means the right cell value is greater than the left.
+- `0` between two adjacent cells means the two adjacent cells are consecutive (difference of exactly 1).
+
+Required final answer: the nine numbers of the bottom-most row concatenated (without separators).
+
+Hints:
+
+- Use integer variables in range 1..9 for each cell.
+- Add row/column/3x3 block uniqueness constraints.
+- Encode `>` as a strict inequality and `0` as `abs(x - y) == 1`.
+
+Example Z3 (pseudo):
+
+```smt
+; declare vars
+; add domain constraints
+; add uniqueness constraints
+; add custom > and consecutive constraints
+(check-sat)
+(get-model)
+```
+
+Output: print only the bottom row numbers concatenated (e.g., `123456789`).
+
+## Problem 2 — Eight Trucks (Packing & Optimization)
+
+Goal: maximize number of tomato packages transported subject to capacity and item constraints.
+
+Specifications (summary):
+
+- 8 trucks, capacity 8000 kg, max 8 packages per truck
+- Item counts and weights (lower/at least bounds are specified in the original problem)
+- Only 3 trucks have coolers (required for cucumbers)
+- Lettuce packages cannot share the same truck
+
+Part 1: maximize tomato packages with the constraints above.
+Part 2: add constraint that tomatoes and carrots cannot be placed in the same truck.
+
+Hints:
+
+- Model with integer decision variables for counts per truck and boolean indicators for cooler-equipped trucks.
+- Use `maximize` in Z3 Optimize or perform a search loop if Optimize is not available.
+
+Output: a single integer — the maximum number of tomato packages deliverable under the given constraints.
+
+## Problem 3 — Bounded Model Checking (Small Program Reachability)
+
+Goal: determine which values of `n` in [1..10] cause the given nondeterministic program to reach `crash`.
+
+Program (conceptual):
+
+```c
 int x = 0;
 int y = 0;
 for (int i = 0; i < n; i++) {
@@ -108,29 +111,28 @@ for (int i = 0; i < n; i++) {
     y = y + 1;
   }
 }
-if (x == y) {
-  crash;
-}
+if (x == y) { crash; }
 ```
 
-The question mark after the `if` means that the condition can be either **True or False** depending on the input (i.e., it is a nondeterministic choice).
+Interpretation: the `?` indicates a nondeterministic choice (both branches possible). For each `n` in 1..10, check whether there exists a sequence of branch choices that leads to `x == y` after the loop.
 
-You must find the values of **n between 1 and 10** for which the program reaches the `crash` statement. **Concatenate** the resulting answers to form the final response. For example, if the answers are 2, 4, and 8, the final value you should return is  **248** .
+Required output: concatenate all such `n` values (in increasing order) to form a single number. Example: if `n` values are 2,4,8, output `248`.
+
+Hints:
+
+- Model branch choices as boolean variables per iteration and solve for existence of a satisfying assignment.
+- Alternatively unroll the loop and use linear arithmetic constraints to check reachability per `n`.
+
+## Submitting and Verifying
+
+- Each problem's output is a short string or integer. Follow the exact output format; autograders are strict.
+- Include a short `solver.py` (or `solver.smt2`) in your submission demonstrating the encoding and printing the requested output.
+
+## References & Resources
+
+- Z3: https://github.com/Z3Prover/z3
+- SMT-LIB standard: https://smtlib.cs.uiowa.edu/
 
 ---
 
-### **Test Correctness / Z3 Installation**
-
-**Install z3:**
-
-* **Link:** `https://github.com/Z3Prover/z3/releases`
-* **Required Version:** `z3-4.14.1`
-* Download `z3-4.14.1-x64-win` or `z3-4.14.1-x86-win` depending on your system architecture (64-bit or 32-bit).
-* First, download the archive.
-* Then, extract it in the **C:\** drive.
-* Rename the folder to  **z3** .
-* Download the libz3java.dll file from the link below and add it to C:\z3\bin:
-  https://git.fortiss.org/af3/af3-backup/-/blob/master/com.microsoft.z3/lib/x64/libz3java.dll
-* Add the path `C:\z3\bin` to your system's  **environment variables** .
-* At this point, if you run your code again, you might get an error that configuration files are not found in the project path. To fix this, you must **copy all the contents inside `C:\z3\bin` and paste them into the PROJECT PATH** specified in the error message.
-* Try running it one more time.
+If you need help converting a constraint into SMT or running Z3 on your system, open an issue in the course repository or ask the TA via the course channels.

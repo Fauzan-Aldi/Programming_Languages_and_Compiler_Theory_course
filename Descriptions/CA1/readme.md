@@ -1,3 +1,79 @@
+# CA1 — Phase 1: Lexical & Syntax Analysis (SimpleLang)
+
+Overview
+
+Phase 1 focuses on building the foundation of the SimpleLang compiler:
+- Design and extend the ANTLR grammar (`.g4`) for SimpleLang
+- Build the Abstract Syntax Tree (AST)
+- Implement an AST builder (visitor) that converts parse trees to AST nodes
+
+Links
+
+- Project description: https://docs.google.com/document/d/18RIuqStWyISvjjyLEmcT2Q1JmrzZfby_Q3ltWZQgcwA
+- Full documentation and notes: https://docs.google.com/document/d/1KPAIlITeqCa01SveT94TaV_eRSqzm8cw9KBq7fR50Aw
+
+Prerequisites
+
+- Java 11+ (JDK)
+- ANTLR 4.13.1 (`utilities/antlr-4.13.1-complete.jar`)
+- IntelliJ IDEA or another Java IDE (optional)
+
+Getting started
+
+1. Place `antlr-4.13.1-complete.jar` in `utilities/` if not present.
+2. Open the project in IntelliJ or from the command line.
+3. Generate parser/lexer from the grammar (if needed):
+
+```bash
+java -cp utilities/antlr-4.13.1-complete.jar org.antlr.v4.Tool \
+  -visitor -listener -package com.compiler path/to/SimpleLang.g4
+```
+
+Implementation steps
+
+1. Workshop 0 — Study the grammar and ANTLR basics.
+2. Workshop 1 — Practice building AST nodes and visitors.
+3. Implement AST node classes (base `Node`, `Expression`, `Statement`, specific nodes).
+4. Extend the grammar rules to create and return AST nodes from parser actions.
+5. Implement a `TestVisitor` or `ASTBuilder` that traverses the parse tree and constructs AST nodes.
+
+Evaluation tasks and output
+
+- The AST must correctly model program structure (locations, children, node types).
+- Implement an evaluation method to report:
+  - Number of statements per scope (function, if, loops)
+  - Depth of expressions (unary/binary expression depths)
+- Provide sample inputs and the exact output format described in the assignment for automatic grading.
+
+Deliverables
+
+- ANTLR grammar file(s) (`.g4`) in a logical location (e.g., `src/main/antlr/`)
+- Java source files implementing AST nodes and the `ASTBuilder`
+- Small test harness or `CompilerTestRunner` showing parsing → AST construction
+- README (this file) describing how to run the phase
+
+Tests
+
+- Unit tests for AST node creation and visitor traversal (JUnit suggested)
+- Integration: parse sample `.cpy` files and produce expected outputs
+
+Example run (command-line)
+
+```bash
+# generate parser (if needed)
+java -cp utilities/antlr-4.13.1-complete.jar org.antlr.v4.Tool -visitor -listener SimpleLang.g4
+
+# compile sources (example)
+javac -cp utilities/antlr-4.13.1-complete.jar -d build/classes src/**/*.java
+
+# run a small test
+java -cp "utilities/antlr-4.13.1-complete.jar:build/classes" com.compiler.SimpleLang tests/sample1.cpy
+```
+
+Support
+
+If you have questions, consult course materials in `Slides/` or contact the TA/instructor via course channels.
+
 Documentation Link
 [https://docs.google.com/document/d/1KPAIlITeqCa01SveT94TaV_eRSqzm8cw9KBq7fR50Aw/edit?tab=t.0#heading=h.3cpzrkt4m4f](https://docs.google.com/document/d/1KPAIlITeqCa01SveT94TaV_eRSqzm8cw9KBq7fR50Aw/edit?usp=sharing)
 
