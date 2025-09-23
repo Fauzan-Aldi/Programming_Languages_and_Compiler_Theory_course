@@ -218,9 +218,3 @@ This is an educational project for the PLC course. Please maintain academic inte
 ## License
 
 This project is part of an academic assignment and is not licensed for external use.
-
-## Authors
-
-- Student: [Your Name]
-- Course: Programming Language Concepts (PLC)
-- Phase: 2 (Type Analysis)
