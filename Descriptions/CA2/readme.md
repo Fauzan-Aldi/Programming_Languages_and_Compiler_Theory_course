@@ -1,19 +1,15 @@
-لینک صورت فاز دوم
+Phase 2 Assignment Link
 [https://docs.google.com/document/d/13wGny0o6JbuuqhLIDN8PAY5SeDVgEpiIEkZ8cidPgr4/edit?usp=sharing](https://docs.google.com/document/d/13wGny0o6JbuuqhLIDN8PAY5SeDVgEpiIEkZ8cidPgr4/edit?usp=sharing)
 
-به این ترتیب پروژه رو انجام بدید:
-1- کار کردن با بخش 3-NameAnalysis از SimpleLang
-2- کارگاه دوم
-3- پیاده‌سازی کلاس NameAnalyzer و ساخت SymbolTable با معماری دلخواه
-4- پیاده‌سازی کلاس Optimizer و انجام قوانین بهینه‌سازی (می‌تونید چنتا کلاس براش در نظر بگیرید)
+Complete the project in this order:
+1- Work with section 3-NameAnalysis from SimpleLang
+2- Workshop 2
+3- Implement NameAnalyzer class and build SymbolTable with desired architecture
+4- Implement Optimizer class and perform optimization rules (you can create several classes for it)
 
-برای اپلود کدتون به توضیحات GithubClassroom مراجعه کنید.
+Refer to GitHub Classroom instructions for uploading your code.
 
-موفق باشید.
-
-
-
-
+Good luck.
 
 Low Quality
 [https://drive.google.com/file/d/1gxGHfhMG3MjxaC5Re2hMVNmle3RkflAs/view?usp=sharing](https://drive.google.com/file/d/1gxGHfhMG3MjxaC5Re2hMVNmle3RkflAs/view?usp=sharing)
