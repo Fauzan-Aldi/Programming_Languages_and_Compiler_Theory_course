@@ -17,6 +17,8 @@
 - [Course Information](#course-information)
 - [Resources](#resources)
 
+- [Handwritten Homeworks](#handwritten-homeworks)
+
 ## Overview
 
 This repository contains comprehensive materials, assignments, and implementations for the **Programming Languages and Compiler Theory (PLC)** course. The course provides a deep dive into the theory and practice of programming language design, implementation, and compilation through hands-on compiler construction projects.
@@ -2144,6 +2146,45 @@ def add(x: Int, y: Int): Int = x + y
 ```c
 // Type checking tests
 int add(int x, int y) {
+
+## Handwritten Homeworks
+
+Scanned handwritten homeworks and instructor answer sheets are collected under `Hand_Written_HWs/`. These are scanned PDFs (student submissions, instructor copies, or answer sheets) that are useful as additional practice material and as references for graders.
+
+Structure
+---------
+
+- `Hand_Written_HWs/HW1/` — contains `PLC_HW1.pdf` (assignment or student submission) and `PLC_WH1_ans.pdf` (answer sheet).
+- `Hand_Written_HWs/HW2/` — contains `PLC_HW2.pdf` and `PLC_HW2_ans.pdf`.
+- `Hand_Written_HWs/HW3/` — contains `HW3.pdf`, `PLC_HW3_ans.pdf`, and `PLC_HW3_CE.pdf` (corrected edition / errata).
+- `Hand_Written_HWs/HW4/` — contains `HW4.pdf`, `PLC_HW4.pdf`, and `Compiler_HW4_ans.pdf`.
+
+How to use
+----------
+
+- Open files on macOS: `open "Hand_Written_HWs/HW1/PLC_HW1.pdf"`.
+- Convert to text for archiving or automated grading: install `poppler` (`brew install poppler`) and run `pdftotext "Hand_Written_HWs/HW1/PLC_HW1.pdf" HW1.txt`.
+- If you want typed solutions for slides or the autograder, extract the answers PDF to text and manually proof-read for OCR errors.
+
+Privacy and reuse
+-----------------
+
+These contain student-submitted material. Do not publish or redistribute student answers without explicit permission. Use them for grading, internal reference, or converting to instructor-facing material only.
+
+Per-homework notes
+------------------
+
+- HW1: The answers file `PLC_WH1_ans.pdf` contains worked solutions; consider converting it to a typed version for reproducible examples.
+- HW2: Instructor answer sheet is present as `PLC_HW2_ans.pdf`.
+- HW3: `PLC_HW3_CE.pdf` may contain corrections or errata — prefer it for grading if both are present.
+- HW4: `Compiler_HW4_ans.pdf` includes detailed answers; these are a good source for lecture examples.
+
+If you want, I can:
+
+- Batch-extract all PDFs to `.txt` using `pdftotext` and place results next to the PDFs.
+- Create an index file that maps each exercise to the page in the answer PDF where the solution appears (useful for graders).
+- Prepare redacted copies suitable for public release (requires manual review).
+
     return x + y;  // Should pass
 }
 
